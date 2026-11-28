@@ -3,96 +3,155 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sachin Kanyal — Frontend Engineer</title>
-  <meta name="description" content="Sachin Kanyal is a frontend engineer building React and React Native products, design systems, and frontend infrastructure. Explore his work and experience.">
+  <title>Sachin Kanyal — Software Engineer II (Frontend, Design Systems &amp; Full-Stack)</title>
+  <meta name="description" content="Sachin Kanyal is a Software Engineer II building data-dense React &amp; React Native interfaces, token-driven design systems, and FastAPI, Celery, and PostgreSQL backend services.">
   <meta name="theme-color" content="#f8f9fc">
-  <meta property="og:title" content="Sachin Kanyal — Frontend Engineer">
-  <meta property="og:description" content="Selected work in React, React Native, and frontend infrastructure.">
+  <meta property="og:title" content="Sachin Kanyal — Frontend, Design Systems &amp; Full-Stack Engineer">
+  <meta property="og:description" content="Production architecture across React, React Native, design systems, FastAPI services, billing webhooks, search pipelines, and CI/CD infrastructure.">
   <meta property="og:type" content="website">
   <link rel="icon" href="favicon.jpg" type="image/jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400..700&family=Geist:wght@400..800&display=swap" rel="stylesheet">
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('portfolio-theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch {}
+  </script>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
+
   <header class="site-header">
     <div class="shell header-inner">
       <a class="brand" href="#hero" aria-label="Sachin Kanyal, home">
         <span class="monogram" aria-hidden="true">SK</span>
         <span class="brand-name" aria-hidden="true">Sachin Kanyal</span>
       </a>
+
       <nav class="nav desktop-nav" aria-label="Main">
-        <a href="#about">About</a>
-        <a href="#impact">Impact</a>
-        <a href="#projects">Work</a>
+        <a href="#about">Overview</a>
+        <a href="#work">Work</a>
+        <a href="#projects">Projects</a>
         <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
-        <a href="#achievements">Achievements</a>
+        <a href="#achievements">Credentials</a>
         <a href="#contact">Contact</a>
       </nav>
+
       <div class="header-actions">
-        <a class="header-resume" href="https://drive.google.com/file/d/1k4LGmsz5pi5712-VLyqkQMNNYxLnMJjQ/view?usp=sharing">Résumé <span aria-hidden="true">↗</span></a>
-        <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Dark mode" hidden>
+        <button class="cmd-trigger" type="button" aria-label="Open quick jump and command palette" title="Quick jump (⌘K)" hidden>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <span class="cmd-label">Jump</span>
+          <kbd aria-hidden="true">⌘K</kbd>
+        </button>
+
+        <a class="header-resume" href="assets/Sachin_Kanyal_FullStack_Resume.pdf" target="_blank" rel="noopener noreferrer">Résumé <span aria-hidden="true">↗</span></a>
+
+        <button class="theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="false" title="Toggle color theme" hidden>
           <span class="theme-icon" aria-hidden="true"></span>
         </button>
+
         <details class="nav-drawer">
           <summary><span class="sr-only">Menu</span><span class="menu-icon" aria-hidden="true"></span></summary>
-          <nav class="nav drawer-links" aria-label="Main">
-            <a href="#about">About</a>
-            <a href="#impact">Impact</a>
-            <a href="#projects">Work</a>
+          <nav class="nav drawer-links" aria-label="Mobile navigation">
+            <a href="#about">Overview</a>
+            <a href="#work">Production work</a>
+            <a href="#projects">Independent projects</a>
             <a href="#experience">Experience</a>
-            <a href="#skills">Skills</a>
-            <a href="#achievements">Achievements</a>
+            <a href="#skills">Technical skills</a>
+            <a href="#achievements">Education &amp; achievements</a>
             <a href="#contact">Contact</a>
+            <div class="drawer-divider" aria-hidden="true"></div>
+            <a href="assets/Sachin_Kanyal_FullStack_Resume.pdf" target="_blank" rel="noopener noreferrer">Résumé (PDF) ↗</a>
           </nav>
         </details>
       </div>
     </div>
+    <div class="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <main id="main-content" tabindex="-1">
     <section class="shell hero" id="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow hero-role">Frontend Engineer <span aria-hidden="true">/</span> Gurugram, India</p>
+        <p class="eyebrow hero-role">
+          <span class="role-badge">Software Engineer II</span>
+          <span class="role-org">Synaptic (vy-labs) <span class="role-sep" aria-hidden="true">·</span> Gurugram</span>
+        </p>
         <h1 id="hero-title">Sachin Kanyal<span class="name-period" aria-hidden="true">.</span></h1>
-        <p class="hero-intro">I build data-heavy React products, React Native apps, and the tooling that helps teams ship them.</p>
+        <p class="hero-intro">I architect data-dense React &amp; mobile interfaces, token-driven design systems, and the FastAPI, Celery, and PostgreSQL pipelines behind them.</p>
+
         <div class="actions">
-          <a class="button button-primary" href="#contact">Get in touch <span aria-hidden="true">↘</span></a>
-          <a class="button button-secondary" href="https://drive.google.com/file/d/1k4LGmsz5pi5712-VLyqkQMNNYxLnMJjQ/view?usp=sharing">View résumé <span class="file-type">(PDF)</span></a>
+          <a class="button button-primary" href="#contact">
+            <span>Get in touch</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+          </a>
+          <a class="button button-secondary" href="assets/Sachin_Kanyal_FullStack_Resume.pdf" target="_blank" rel="noopener noreferrer">
+            <span>View résumé</span>
+            <span class="file-type">PDF ↗</span>
+          </a>
         </div>
-        <ul class="hero-links" aria-label="Profile and contact links">
-          <li><a href="https://github.com/15Sachin2000">GitHub <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://www.linkedin.com/in/sachin-kanyal-15b636218/">LinkedIn <span aria-hidden="true">↗</span></a></li>
+
+        <ul class="hero-links" aria-label="Profile and quick links">
+          <li><a href="https://github.com/15Sachin2000" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.linkedin.com/in/sachin-kanyal-15b636218/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://leetcode.com/15Sachin2000" target="_blank" rel="noopener noreferrer">LeetCode <span aria-hidden="true">↗</span></a></li>
           <li><a href="mailto:2000sachinkanyal@gmail.com">Email <span aria-hidden="true">↗</span></a></li>
-          <li><a href="#projects">Explore my work <span aria-hidden="true">↓</span></a></li>
+          <li><a href="#work">Production case studies <span aria-hidden="true">↓</span></a></li>
         </ul>
       </div>
 
       <aside class="hero-panel" aria-labelledby="focus-title">
-        <p class="availability"><span aria-hidden="true"></span> Open to frontend and mobile roles</p>
-        <h2 id="focus-title">Engineering focus</h2>
+        <div class="panel-top">
+          <p class="availability"><span aria-hidden="true"></span> Open to SWE II / Senior Frontend &amp; Full-Stack roles</p>
+          <h2 id="focus-title">End-to-end ownership</h2>
+          <p class="panel-subtitle">From CSS tokens, AG-Grid schemas, and 60 FPS RN scheduling to webhook advisory locks and async search retrieval.</p>
+        </div>
+
         <ul class="focus-links">
           <li>
-            <a href="#screener">
-              <span><strong>Product frontend</strong><small>Data-rich interfaces and design systems</small></span>
-              <span class="focus-arrow" aria-hidden="true">↘</span>
-            </a>
+            <button class="focus-trigger" type="button" data-open-case="native-app">
+              <span>
+                <strong>Platform velocity &amp; mobile FPS</strong>
+                <small>~95% summed CI cut (4h 40m → 12–19m) · ~75%+ tsc · RN 56–60 FPS</small>
+              </span>
+              <span class="focus-arrow" aria-hidden="true">→</span>
+            </button>
           </li>
           <li>
-            <a href="#native-app">
-              <span><strong>Mobile engineering</strong><small>React Native and runtime performance</small></span>
-              <span class="focus-arrow" aria-hidden="true">↘</span>
-            </a>
+            <button class="focus-trigger" type="button" data-open-case="billing-locks">
+              <span>
+                <strong>Billing concurrency &amp; search</strong>
+                <small>Webhook advisory locks (52 specs) · 105 exclusion tests · Ownership APIs</small>
+              </span>
+              <span class="focus-arrow" aria-hidden="true">→</span>
+            </button>
           </li>
           <li>
-            <a href="#impact">
-              <span><strong>Frontend infrastructure</strong><small>Faster builds, CI, and local feedback</small></span>
-              <span class="focus-arrow" aria-hidden="true">↘</span>
-            </a>
+            <button class="focus-trigger" type="button" data-open-case="ia-screener">
+              <span>
+                <strong>Full-stack IA &amp; config Screener</strong>
+                <small>14 single-tab routes · 283 files retired · Schema-driven AG-Grid &amp; ECharts</small>
+              </span>
+              <span class="focus-arrow" aria-hidden="true">→</span>
+            </button>
+          </li>
+          <li>
+            <button class="focus-trigger" type="button" data-open-case="admin-pipeline">
+              <span>
+                <strong>Admin workers &amp; design systems</strong>
+                <small>trycanonical Admin (30/wk, 600s heartbeat) · Canonical DS &amp; attention-ui</small>
+              </span>
+              <span class="focus-arrow" aria-hidden="true">→</span>
+            </button>
           </li>
         </ul>
       </aside>
@@ -100,122 +159,289 @@
 
     <div class="shell section overview">
       <section id="about" aria-labelledby="about-title">
-        <header class="section-heading"><h2 id="about-title">About</h2></header>
-        <p class="about-lead">I like working on the parts of a product where the interface and the underlying system meet.</p>
-        <p class="about-body">At Synaptic, I built research tools for institutional investors, co-built the React Native app, and sped up builds and CI checks. I grew from engineering intern to Software Engineer II.</p>
+        <header class="section-heading"><h2 id="about-title">Engineering overview</h2></header>
+        <p class="about-lead">I bridge product design craft, frontend architecture, and backend reliability so teams ship without friction.</p>
+        <p class="about-body">At <strong>Synaptic (vy-labs)</strong>, I grew from engineering intern to Software Engineer II across our institutional investor platform and <strong>trycanonical</strong>. I own complete vertical slices: retiring 18,041 lines of legacy navigation, building two tested design systems, co-building our React Native app, hardening FastAPI/Celery pipelines and billing webhooks, and cutting summed CI runner compute by ~95%.</p>
       </section>
 
       <section id="impact" aria-labelledby="impact-title">
-        <header class="section-heading"><h2 id="impact-title">Impact at Synaptic</h2></header>
+        <header class="section-heading"><h2 id="impact-title">Measured impact</h2></header>
         <dl class="impact-grid">
           <div class="impact-item">
-            <dt>CI check time</dt>
-            <dd>4h 40m <span class="metric-arrow" aria-hidden="true">→</span><span class="sr-only"> to </span> 12m</dd>
+            <dt>Summed CI compute (39 → 3 check jobs)</dt>
+            <dd>4h 40m <span class="metric-arrow" aria-hidden="true">→</span><span class="sr-only"> to </span> 12–19m</dd>
+            <span class="impact-note">~95% cut via Vite 8 &amp; dependency caching</span>
           </div>
           <div class="impact-item">
-            <dt>Less build and type-check time</dt>
-            <dd>75<small>%</small></dd>
+            <dt>Local incremental <code>tsc</code> speed</dt>
+            <dd>~75<small>%+ faster</small></dd>
+            <span class="impact-note">TS Composite Mode across 6,100+ files</span>
           </div>
           <div class="impact-item">
-            <dt>React Native filter performance</dt>
-            <dd>26.7 <span class="metric-arrow" aria-hidden="true">→</span><span class="sr-only"> to </span> 56 <small>JS FPS</small></dd>
+            <dt>React Native filter frame rate</dt>
+            <dd>26.7 <span class="metric-arrow" aria-hidden="true">→</span><span class="sr-only"> to </span> 56 <small>FPS</small></dd>
+            <span class="impact-note">RN 0.77.3 + 60 FPS feed render-lock queue</span>
+          </div>
+          <div class="impact-item">
+            <dt>Shared design-system bundle</dt>
+            <dd>146 <span class="metric-arrow" aria-hidden="true">→</span><span class="sr-only"> to </span> 11 <small>KB</small></dd>
+            <span class="impact-note">ESM tree-shaking; 283 legacy files retired</span>
           </div>
         </dl>
       </section>
     </div>
 
-    <section class="work-band" id="projects" aria-labelledby="work-title">
+    <section class="work-band" id="work" aria-labelledby="work-title">
       <div class="shell section">
-        <header class="section-heading"><h2 id="work-title">Selected work</h2><span class="heading-rule" aria-hidden="true"></span></header>
-        <h3 class="group-title">Professional work <span>Synaptic</span></h3>
-        <div class="work-grid professional-grid">
-          <article class="work-card professional-card" id="screener" aria-labelledby="screener-title">
-            <p class="eyebrow">Product frontend</p>
-            <h4 id="screener-title">Configurable Screener</h4>
-            <p>Built a React screener for people and company data. Server-provided configuration defines filters and columns, so the team can add them without a frontend deployment.</p>
-            <ul class="tags" aria-label="Technologies"><li>React</li><li>TypeScript</li><li>API-driven UI</li></ul>
-            <details class="project-details" id="screener-case">
-              <summary>Read case study<span class="sr-only"> about the Configurable Screener</span></summary>
-              <div class="case-study">
-                <h5>One configurable interface for two research workflows</h5>
-                <p>I designed the React Screener around filter and column definitions from the backend. The People and Company views could use the same rendering approach and add supported controls or columns through configuration.</p>
-                <figure class="workflow">
-                  <figcaption>How configuration becomes an interface</figcaption>
-                  <ol>
-                    <li><strong>Backend configuration</strong><span>Defines the available filters and columns.</span></li>
-                    <li><strong>React Screener</strong><span>Turns those definitions into controls and a results table.</span></li>
-                    <li><strong>People and Company views</strong><span>Show the appropriate fields for each dataset.</span></li>
-                  </ol>
-                </figure>
-              </div>
-            </details>
+        <header class="section-heading">
+          <h2 id="work-title">Production engineering</h2>
+          <span class="heading-rule" aria-hidden="true"></span>
+        </header>
+
+        <div class="work-header-bar">
+          <h3 class="group-title">Case studies <span>Synaptic (vy-labs)</span></h3>
+          <div class="filter-bar" role="group" aria-label="Filter production case studies by domain" hidden>
+            <button class="filter-chip" type="button" data-filter="all" aria-pressed="true">All <span class="chip-count">6</span></button>
+            <button class="filter-chip" type="button" data-filter="frontend" aria-pressed="false">Frontend &amp; Product <span class="chip-count">3</span></button>
+            <button class="filter-chip" type="button" data-filter="design" aria-pressed="false">Design Systems &amp; SEO <span class="chip-count">1</span></button>
+            <button class="filter-chip" type="button" data-filter="backend" aria-pressed="false">Backend &amp; Search <span class="chip-count">3</span></button>
+            <button class="filter-chip" type="button" data-filter="mobile" aria-pressed="false">Mobile &amp; CI/CD <span class="chip-count">1</span></button>
+          </div>
+        </div>
+
+        <div class="work-grid professional-grid" id="professional-grid">
+          <article class="work-card professional-card" id="native-app" data-categories="mobile frontend" aria-labelledby="native-title">
+            <div class="card-meta">
+              <p class="eyebrow">Monorepo CI &amp; mobile FPS</p>
+              <span class="metric-pill">95% CI cut · 56–60 FPS</span>
+            </div>
+            <h4 id="native-title">Monorepo CI/CD &amp; React Native App</h4>
+            <p>Consolidated 39 CI check jobs to 3, led Vite 8 (Rolldown) and TS Composite Mode across 6,100+ files (~95% summed CI compute cut, ~75%+ tsc cut), and co-built the 60 FPS React Native app (RN 0.77.3 lifting filter FPS 26.7 → 56).</p>
+            <ul class="tags" aria-label="Technologies">
+              <li>Vite 8</li><li>TS Composite</li><li>GitHub Actions</li><li>React Native 0.77.3</li><li>Zustand</li>
+            </ul>
+            <div class="card-footer">
+              <button class="inspect-btn" type="button" data-open-case="native-app">
+                <span>Inspect architecture</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+              </button>
+            </div>
           </article>
-          <article class="work-card professional-card" id="native-app" aria-labelledby="native-title">
-            <p class="eyebrow">Mobile performance</p>
-            <h4 id="native-title">React Native app</h4>
-            <p>Co-built the app in a three-developer team and later owned its maintenance. Improved filter performance from 26.7 to 56 JavaScript frames per second.</p>
-            <ul class="tags" aria-label="Technologies"><li>React Native</li><li>Performance profiling</li></ul>
+
+          <article class="work-card professional-card" id="billing-locks" data-categories="backend" aria-labelledby="billing-title">
+            <div class="card-meta">
+              <p class="eyebrow">Billing &amp; concurrency</p>
+              <span class="metric-pill">52 pytest specs</span>
+            </div>
+            <h4 id="billing-title">Downgrade &amp; Seat-Limit Locks</h4>
+            <p>Owned subscription downgrade and cancellation enforcement across Stripe and DodoPayments webhooks using Alembic migrations, per-org PostgreSQL advisory locks, API key suspension, and daily Celery reconciliation.</p>
+            <ul class="tags" aria-label="Technologies">
+              <li>Stripe &amp; Dodo</li><li>PG Advisory Locks</li><li>Alembic</li><li>Celery</li><li>Pytest</li>
+            </ul>
+            <div class="card-footer">
+              <button class="inspect-btn" type="button" data-open-case="billing-locks">
+                <span>Inspect architecture</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+              </button>
+            </div>
           </article>
-          <article class="work-card professional-card" aria-labelledby="design-title">
-            <p class="eyebrow">Design systems</p>
-            <h4 id="design-title">tuxedo-v2</h4>
-            <p>Built reusable React components and documented them in Storybook. Set up tree-shaking and ES modules to reduce the design-system bundle from 146 KB to 11 KB.</p>
-            <ul class="tags" aria-label="Technologies"><li>React</li><li>Storybook</li><li>Vite</li></ul>
-            <details class="project-details" id="design-case">
-              <summary>Read case study<span class="sr-only"> about the tuxedo-v2 design system</span></summary>
-              <div class="case-study">
-                <h5>Reusable components with a smaller bundle</h5>
-                <p>I built shared React components from Figma designs and documented their states in Storybook. I also worked on the library build so consumers could import the components they needed and drop unused code through tree-shaking.</p>
-                <figure class="workflow">
-                  <figcaption>From design to product</figcaption>
-                  <ol>
-                    <li><strong>Figma → React</strong><span>Turn design patterns into shared components.</span></li>
-                    <li><strong>Storybook</strong><span>Document and review component states in isolation.</span></li>
-                    <li><strong>ES module build</strong><span>Ship reusable imports to the product UI.</span></li>
-                  </ol>
-                </figure>
-                <p class="case-result"><strong>146 KB → 11 KB</strong> in the measured design-system bundle.</p>
-              </div>
-            </details>
+
+          <article class="work-card professional-card" id="ia-screener" data-categories="frontend" aria-labelledby="ia-title">
+            <div class="card-meta">
+              <p class="eyebrow">Full-stack product IA</p>
+              <span class="metric-pill">283 files retired</span>
+            </div>
+            <h4 id="ia-title">Single-Tab IA &amp; Config Screener</h4>
+            <p>Consolidated 10+ fragmented views into 14 single-tab React Router destinations (removing 18,041 legacy lines) and built a server-schema-driven AG-Grid Screener eliminating frontend releases for new search fields.</p>
+            <ul class="tags" aria-label="Technologies">
+              <li>React</li><li>TypeScript</li><li>React Router</li><li>AG-Grid</li><li>ECharts</li>
+            </ul>
+            <div class="card-footer">
+              <button class="inspect-btn" type="button" data-open-case="ia-screener">
+                <span>Inspect architecture</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="work-card professional-card" id="search-crux" data-categories="backend" aria-labelledby="search-title">
+            <div class="card-meta">
+              <p class="eyebrow">Search &amp; data pipelines</p>
+              <span class="metric-pill">105 tests · ~29% CrUX</span>
+            </div>
+            <h4 id="search-title">Exclusion Search, Entity Graph &amp; CrUX</h4>
+            <p>Engineered an end-to-end exclusion pipeline (parallel batch resolution up to 100 names/round-trip, <code>pg_trgm</code>, two-retrieval set-diff), multi-parent ownership APIs with ID scrubbing, and a Google CrUX sourcing prototype.</p>
+            <ul class="tags" aria-label="Technologies">
+              <li>PostgreSQL pg_trgm</li><li>Asyncpg</li><li>Semantic Search</li><li>PostHog</li><li>LLM Gates</li>
+            </ul>
+            <div class="card-footer">
+              <button class="inspect-btn" type="button" data-open-case="search-crux">
+                <span>Inspect architecture</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="work-card professional-card" id="admin-pipeline" data-categories="backend" aria-labelledby="admin-title">
+            <div class="card-meta">
+              <p class="eyebrow">Backend &amp; workers</p>
+              <span class="metric-pill">30/wk · 600s heartbeat</span>
+            </div>
+            <h4 id="admin-title">trycanonical Admin &amp; Celery Beat</h4>
+            <p>Built the standalone trycanonical Admin control plane (FastAPI, SQLAdmin, Google OAuth, Gemini AI) and automated 30 seeds/week publishing with PostgreSQL advisory locks, jittered retries, Redis keepalives, Flower, and Sentry.</p>
+            <ul class="tags" aria-label="Technologies">
+              <li>FastAPI</li><li>SQLAdmin</li><li>Celery Beat</li><li>Redis</li><li>Sentry</li>
+            </ul>
+            <div class="card-footer">
+              <button class="inspect-btn" type="button" data-open-case="admin-pipeline">
+                <span>Inspect architecture</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="work-card professional-card" id="design-systems" data-categories="design frontend" aria-labelledby="design-title">
+            <div class="card-meta">
+              <p class="eyebrow">Design systems &amp; SEO</p>
+              <span class="metric-pill">50 stories · 55 specs</span>
+            </div>
+            <h4 id="design-title">Canonical DS &amp; <span class="nowrap">attention-ui</span></h4>
+            <p>Architected the token-driven Canonical Design System (41 URLs, app shell, 8 Postmark emails, 18 pytest parity tests) and co-developed <code>attention-ui</code> with Storybook, Vitest, Technical SEO, nonce CSP, and Jest XSS guards.</p>
+            <ul class="tags" aria-label="Technologies">
+              <li>Design Tokens</li><li>Ant Design</li><li>Storybook</li><li>Vitest</li><li>Nonce CSP</li>
+            </ul>
+            <div class="card-footer">
+              <button class="inspect-btn" type="button" data-open-case="design-systems">
+                <span>Inspect architecture</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+              </button>
+            </div>
           </article>
         </div>
 
-        <h3 class="group-title personal-title">Independent projects</h3>
-        <div class="work-grid independent-grid">
-          <article class="work-card personal-card" aria-labelledby="remote-title">
-            <h4 id="remote-title">Computer Remote</h4>
-            <p>A local Wi-Fi trackpad, keyboard, and media remote for Mac and Windows. It includes a native Android app, a mobile browser controller, and optional screen preview.</p>
-            <ul class="tags" aria-label="Technologies"><li>Kotlin</li><li>JavaScript</li><li>Python</li><li>WebSockets</li></ul>
-            <div class="project-actions">
-              <a class="text-link" href="https://computer-remote.vercel.app/">View project <span aria-hidden="true">↗</span></a>
-            </div>
-            <details class="project-details" id="remote-case">
-              <summary>Read case study<span class="sr-only"> about Computer Remote</span></summary>
-              <div class="case-study">
-                <h5>Keeping input responsive during preview</h5>
-                <p>I put touch and keyboard events on an ordered WebSocket stream so a drag’s press, movement, and release arrive in sequence. The browser fetches preview frames separately and uses the previous request’s duration to avoid an extra fixed delay.</p>
-                <figure class="benchmark" aria-labelledby="benchmark-caption">
-                  <figcaption id="benchmark-caption">Completed preview requests per second</figcaption>
-                  <div class="benchmark-row"><span>Before</span><span class="bar bar-before" aria-hidden="true"></span><strong>26</strong></div>
-                  <div class="benchmark-row"><span>After</span><span class="bar bar-after" aria-hidden="true"></span><strong>56</strong></div>
-                  <p>Rounded medians from three local Chromium runs per revision at a 390 × 844 viewport.</p>
-                </figure>
-                <figure class="case-media">
-                  <div>
-                    <img src="assets/computer-remote-keyboard.webp" width="390" height="1119" loading="lazy" decoding="async" alt="Browser keyboard panel with live typing and shortcut controls">
-                    <img src="assets/computer-remote-media.webp" width="390" height="844" loading="lazy" decoding="async" alt="Browser media panel with playback and volume buttons">
-                  </div>
-                  <figcaption>Computer Remote’s mobile browser interface</figcaption>
-                </figure>
+        <div class="projects-subsection" id="projects">
+          <div class="work-header-bar projects-header">
+            <h3 class="group-title">Independent projects <span>Built &amp; shipped end-to-end</span></h3>
+          </div>
+
+          <article class="work-card flagship-project" id="computer-remote" aria-labelledby="remote-title">
+            <div class="flagship-copy">
+              <div class="card-meta">
+                <p class="eyebrow">Featured Project · Cross-Device Systems</p>
+                <span class="status-pill"><span class="status-dot" aria-hidden="true"></span> 26 → 56 req/s · Public Preview</span>
               </div>
-            </details>
+              <h4 id="remote-title">Computer Remote</h4>
+              <p>A local Wi-Fi trackpad, keyboard, clipboard, media, and app-launcher remote for <strong>Mac (Apple Silicon &amp; Intel)</strong> and <strong>Windows x64</strong>, paired via QR code with either a <strong>native Kotlin Android client</strong> or a zero-install mobile browser controller.</p>
+              <ul class="flagship-highlights">
+                <li><strong>Ordered input &amp; adaptive preview:</strong> Streams touch, drag, and keyboard events over an ordered WebSocket queue so press, move, and release execute sequentially while screen preview frames self-pace from prior request duration (<strong>26 → 56 req/s</strong> at <code>390×844</code>).</li>
+                <li><strong>Zero-config local pairing:</strong> Desktop companions serve local HTTPS with pairing-code and dual QR onboarding, supporting live shortcuts, <code>Phone ↔ PC</code> clipboard sync, auto-detected player controls, and app launching with zero port forwarding.</li>
+              </ul>
+              <ul class="tags" aria-label="Technologies">
+                <li>Kotlin</li><li>Python</li><li>JavaScript</li><li>WebSockets</li><li>Local HTTPS</li><li>Mac &amp; Windows</li>
+              </ul>
+              <div class="flagship-actions">
+                <a class="button button-primary" href="https://computer-remote.vercel.app/" target="_blank" rel="noopener noreferrer">Open project site <span aria-hidden="true">↗</span></a>
+                <button class="inspect-btn" type="button" data-open-case="computer-remote">
+                  <span>Inspect architecture</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="flagship-showcase">
+              <div class="browser-frame">
+                <div class="browser-chrome">
+                  <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <div class="browser-url">computer-remote.vercel.app · Same Wi-Fi</div>
+                  <span class="chrome-badge">Android + Web</span>
+                </div>
+                <div class="browser-viewport remote-stage">
+                  <figure class="phone-mockup">
+                    <img src="assets/computer-remote-media.webp" width="390" height="844" loading="lazy" decoding="async" alt="Computer Remote mobile media panel with playback, 10s seek, and volume controls">
+                  </figure>
+                  <figure class="phone-mockup">
+                    <img src="assets/computer-remote-keyboard.webp" width="390" height="1119" loading="lazy" decoding="async" alt="Computer Remote mobile keyboard panel with live typing, shortcuts, and clipboard sync">
+                  </figure>
+                </div>
+              </div>
+            </div>
           </article>
-          <article class="work-card personal-card" aria-labelledby="editor-title">
-            <h4 id="editor-title">Code 200</h4>
-            <p>A collaborative editor where people can edit code together, make video calls, and chat. Socket.IO synchronizes edits and WebRTC handles calls.</p>
-            <ul class="tags" aria-label="Technologies"><li>Node.js</li><li>Socket.IO</li><li>WebRTC</li><li>CodeMirror</li></ul>
-            <div class="project-actions">
-              <a class="text-link" href="https://github.com/15Sachin2000/code-200">View on GitHub <span aria-hidden="true">↗</span></a>
+
+          <article class="work-card flagship-project flagship-spaced" id="ssb-command-prep" aria-labelledby="ssb-title">
+            <div class="flagship-copy">
+              <div class="card-meta">
+                <p class="eyebrow">Featured Project · AI &amp; Real-Time Testing</p>
+                <span class="status-pill"><span class="status-dot" aria-hidden="true"></span> Live on Vercel</span>
+              </div>
+              <h4 id="ssb-title">SSB Command Prep</h4>
+              <p>A 100% client-side, privacy-isolated simulator &amp; AI evaluator for Indian Armed Forces SSB assessment. Candidates practice under real exam clocks across <strong>350 OIR, 6 PPDT, 96 TAT, 567 WAT, 420 SRT, 4 SVG-mapped GPE, 32 Lecturette, and 6 GD</strong> tasks, then upload handwritten paper sheets for structured <strong>15-OLQ evaluation</strong>.</p>
+              <ul class="flagship-highlights">
+                <li><strong>Dual-path engine:</strong> Browser-direct <strong>Gemini Multimodal</strong> grading (<code>45s/75s</code> adaptive timeouts, mutex locks, <code>404/503/429</code> model failover) with a <strong>100% offline Canvas + Tesseract.js OCR + local DIPR 15-OLQ rubric</strong> fallback.</li>
+                <li><strong>Resilient client state:</strong> <code>IndexedDB v2</code> draft auto-recovery, retroactive unseen-question tracking, 15-OLQ radar visualization, Markdown brief export, and an <strong>AI Call-Up Letter PDF/Photo Extractor</strong>.</li>
+              </ul>
+              <ul class="tags" aria-label="Technologies">
+                <li>Vanilla JS</li><li>IndexedDB v2</li><li>Gemini Multimodal</li><li>Tesseract.js OCR</li><li>Web Audio API</li><li>SVG Maps</li>
+              </ul>
+              <div class="flagship-actions">
+                <a class="button button-primary" href="https://ssb-command-prep.vercel.app/" target="_blank" rel="noopener noreferrer">Launch live app <span aria-hidden="true">↗</span></a>
+                <button class="inspect-btn" type="button" data-open-case="ssb-command-prep">
+                  <span>Inspect architecture</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="flagship-showcase">
+              <div class="browser-frame">
+                <div class="browser-chrome">
+                  <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <div class="browser-url">ssb-command-prep.vercel.app</div>
+                  <div class="preview-tabs" role="tablist" aria-label="SSB Command Prep preview screens">
+                    <button class="preview-tab" type="button" role="tab" aria-selected="true" data-preview-target="dashboard">Dashboard</button>
+                    <button class="preview-tab" type="button" role="tab" aria-selected="false" data-preview-target="gto">GTO Maps</button>
+                  </div>
+                </div>
+                <div class="browser-viewport">
+                  <img
+                    class="preview-image"
+                    data-preview-panel="dashboard"
+                    src="assets/ssb-command-dashboard.jpg"
+                    width="1120"
+                    height="700"
+                    loading="lazy"
+                    decoding="async"
+                    alt="SSB Command Prep dashboard displaying the 15-OLQ radar chart, readiness metrics, and unseen material bank counter">
+                  <img
+                    class="preview-image"
+                    data-preview-panel="gto"
+                    src="assets/ssb-command-gto.jpg"
+                    width="1120"
+                    height="700"
+                    loading="lazy"
+                    decoding="async"
+                    alt="SSB Command Prep Day 3 to 4 GTO screen featuring SVG tactical maps for Group Planning Exercise, Lecturette draw, and Group Discussion"
+                    hidden>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-card personal-card wide-project-card" id="code-200" aria-labelledby="editor-title">
+            <div class="wide-project-copy">
+              <div class="card-meta">
+                <p class="eyebrow">Real-time collaboration</p>
+                <span class="metric-pill">WebRTC + Socket.IO</span>
+              </div>
+              <h4 id="editor-title">Code 200</h4>
+              <p>A real-time collaborative code editor where developers edit syntax-highlighted code simultaneously in CodeMirror, hold peer-to-peer WebRTC video calls, and chat inside shared rooms synchronized over Socket.IO and Node.js.</p>
+              <ul class="tags" aria-label="Technologies"><li>Node.js</li><li>Socket.IO</li><li>WebRTC</li><li>CodeMirror</li></ul>
+            </div>
+            <div class="wide-project-actions">
+              <a class="button button-secondary" href="https://github.com/15Sachin2000/code-200" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
+              <button class="inspect-btn" type="button" data-open-case="code-200">
+                <span>Inspect architecture</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+              </button>
             </div>
           </article>
         </div>
@@ -226,31 +452,58 @@
       <header class="section-heading"><h2 id="experience-title">Experience</h2><span class="heading-rule" aria-hidden="true"></span></header>
       <div class="experience-layout">
         <div class="employer">
+          <p class="eyebrow">Jan 2023 – Present · 3.5+ years</p>
           <h3>Synaptic <span>(vy-labs)</span></h3>
-          <p>B2B fintech platform for institutional investors</p>
-          <p>Gurugram, India</p>
+          <p>B2B fintech &amp; company intelligence platform</p>
+          <p class="employer-loc">Gurugram, India</p>
+          <ul class="employer-stack" aria-label="Core domains owned">
+            <li>Product UI, IA &amp; React Native</li>
+            <li>Design Systems, SEO &amp; Nonce CSP</li>
+            <li>FastAPI, Celery &amp; Billing Webhooks</li>
+            <li>PostgreSQL Search &amp; Monorepo CI</li>
+          </ul>
+          <div class="exp-filter" role="group" aria-label="Filter Software Engineer II track" hidden>
+            <p class="exp-filter-label">Focus track</p>
+            <div class="exp-filter-pills">
+              <button class="filter-chip" type="button" data-exp-track="all" aria-pressed="true">All</button>
+              <button class="filter-chip" type="button" data-exp-track="frontend" aria-pressed="false">Frontend &amp; Design</button>
+              <button class="filter-chip" type="button" data-exp-track="backend" aria-pressed="false">Backend &amp; Infra</button>
+            </div>
+          </div>
         </div>
+
         <div class="roles">
           <article class="role">
-            <header><h4>Software Engineer II</h4><p>Promoted July 2024</p></header>
-            <ul>
-              <li>Led the move to single-tab navigation across 10+ product views, including Analytics, Lists, and Screener.</li>
-              <li>Reworked CI checks with lint caching, dependency reuse, and Vite upgrades, bringing check time from 4h 40m to 12m and reducing job count from 39 to 3.</li>
-              <li>Moved a 6,100+ file monorepo to TypeScript composite projects, cutting build and type-check times by 75%.</li>
-              <li>Standardized JSON API contracts between frontend and backend teams and built full-stack workflows with Python, FastAPI, and Jinja.</li>
-              <li>Mentored two frontend interns who joined full-time.</li>
+            <header><h4>Software Engineer II</h4><p>July 2024 – Present · Impact-Ordered Full-Stack Ownership</p></header>
+            <ul class="swe2-bullets">
+              <li data-track="frontend backend"><span class="domain-tag">CI &amp; Monorepo</span> Consolidated 39 CI check jobs to 3 with local dependency caching, led the <strong>Vite 8 (Rolldown)</strong> upgrade cutting summed CI runner compute by <strong>~95% (4h 40m → 12–19m)</strong>, and drove <strong>TypeScript Composite Mode</strong> across 6,100+ files via project-graph pruning (<strong>~75%+ faster local incremental <code>tsc</code></strong>).</li>
+              <li data-track="backend"><span class="domain-tag">Billing Locks</span> Owned subscription downgrade and seat-limit enforcement across Stripe and DodoPayments webhooks using Alembic migrations, per-organization PostgreSQL advisory locks, API key suspension, and daily Celery reconciliation, preventing downgraded teams from retaining seats or spending org credits (idempotent webhook replays, <strong>52 pytest specs</strong>).</li>
+              <li data-track="frontend backend"><span class="domain-tag">Product IA</span> Owned platform-wide Information Architecture redesign across 14 single-tab React Router destinations (retiring <strong>283 legacy files / 18,041 lines</strong>) and architected a full-stack server-schema-driven <strong>AG-Grid Screener</strong> eliminating frontend deployments for new People or Company search fields, alongside ECharts Analytics, Lists, and Sharing workflows.</li>
+              <li data-track="backend"><span class="domain-tag">Search Pipeline</span> Engineered an end-to-end search exclusion pipeline across FastAPI, PostgreSQL, and the retriever, adding parallel async batch resolution (up to 100 company names per DB round-trip), prefix/<code>pg_trgm</code> autocomplete, negative filter push-downs, and two-retrieval semantic set-diff (verified by <strong>105 automated tests</strong>).</li>
+              <li data-track="backend"><span class="domain-tag">Ownership APIs</span> Extended FastAPI company-details and lookup APIs for multi-parent and joint-venture ownership graphs without forcing a single ultimate parent while scrubbing internal IDs, plus search rate-limit guards, credit tracking, and PostHog telemetry.</li>
+              <li data-track="backend"><span class="domain-tag">Admin &amp; Workers</span> Built the standalone trycanonical Admin service (FastAPI, SQLAdmin, SQLAlchemy, Alembic, Google OAuth, Gemini AI) and automated weekly publishing (<strong>30 seeds/week</strong>) with Postgres advisory locks (<code>pg_try_advisory_lock</code>), jittered retries (60/120/240s, max 3), Flower, and Sentry, fixing missed cron runs via Redis TCP keepalives and 600s heartbeat checks.</li>
+              <li data-track="frontend"><span class="domain-tag">Design Systems</span> Architected the token-driven Canonical Design System (CSS custom properties, Jinja2 macros) unifying 41 marketing URLs, the authenticated app shell, and 8 Postmark email templates (<strong>18 pytest token-parity tests</strong>), and co-developed <code>attention-ui</code> (<strong>50 Storybook stories, 55 Vitest specs</strong> for form error states and <code>aria-hidden</code> indicator semantics).</li>
+              <li data-track="frontend"><span class="domain-tag">SEO &amp; Security</span> Implemented Technical SEO, nonce CSP, and accessibility guardrails on trycanonical (XML sitemaps, JSON-LD, <code>llms.txt</code>, Scalar OpenAPI 3.1), pairing Claude Code audits (<code>aria-label</code>, <code>role="alert"</code>, <code>aria-current</code>) with <strong>Jest XSS guards across 100+ UI components</strong>.</li>
+              <li data-track="frontend"><span class="domain-tag">Mobile</span> Owned the React Native mobile app lifecycle (upgraded to RN 0.77.3), lifting measured filter-interaction frame rate from <strong>26.7 to 56 FPS</strong> and shipping Android 16 (API 36), encrypted credential storage, and app-switcher privacy fixes.</li>
+              <li data-track="backend"><span class="domain-tag">Sourcing R&amp;D</span> Researched and prototyped a Google CrUX company-sourcing pipeline (deterministic TLD, parked-site, and schema gates + LLM verification) qualifying ~29% of evaluated net-new top-10M US domains for data-pipeline handoff.</li>
+              <li data-track="frontend backend"><span class="domain-tag">Mentorship</span> Mentored 2 frontend interns through onboarding, architecture walkthroughs, and daily code reviews, leading to their full-time conversion.</li>
             </ul>
           </article>
+
           <article class="role">
             <header><h4>Software Engineer I</h4><p>July 2023 – June 2024</p></header>
             <ul>
-              <li>Led the Vite migration and reduced production bundle sizes by 30%.</li>
-              <li>Co-built the React Native app and shipped production UI using the shared React design system.</li>
+              <li>Migrated web packages from Webpack to Vite, cutting build times by 50%, bundle sizes by 30%, and shrinking the shared design-system bundle from <strong>146 KB to 11 KB</strong> via ES modules and tree-shaking.</li>
+              <li>Co-built the React Native mobile app from scratch (3-developer team, full web parity), applying Zustand render-lock queuing (<code>withRenderQueue</code>), <code>startTransition</code>, and <code>FlatList</code> tuning to lift feed scrolling from 57.8 FPS with stalls to steady <strong>60 FPS</strong> and cut &gt;90% of high-CPU episodes.</li>
+              <li>Delivered responsive Figma-to-production React UI modules with REST API integrations across screeners, company profiles, drawers, and modals.</li>
             </ul>
           </article>
+
           <article class="role">
             <header><h4>Software Engineering Intern</h4><p>January – June 2023</p></header>
-            <ul><li>Implemented client-side analytics, integrated new data sources, and shipped responsive interfaces backed by REST APIs.</li></ul>
+            <ul>
+              <li>Onboarded alternative data sources end-to-end with REST API integrations and responsive Figma-to-React UIs, instrumented client-side product analytics event tracking, and resolved defects across Web, Chrome Extension, and Admin products.</li>
+            </ul>
           </article>
         </div>
       </div>
@@ -260,20 +513,40 @@
       <header class="section-heading"><h2 id="skills-title">Technical skills</h2><span class="heading-rule" aria-hidden="true"></span></header>
       <div class="skills-grid">
         <article class="skills-card">
-          <h3>Frontend &amp; mobile</h3>
-          <p>TypeScript, JavaScript, React, React Native, HTML, CSS, Redux, Zustand, React Query</p>
+          <h3>Languages</h3>
+          <ul class="skill-pills">
+            <li>TypeScript</li><li>JavaScript (ES6+)</li><li>Python</li><li>SQL</li><li>HTML5</li><li>CSS3 / SCSS</li><li>C++</li>
+          </ul>
         </article>
         <article class="skills-card">
-          <h3>UI &amp; design systems</h3>
-          <p>Storybook, Tailwind CSS, Ant Design, AG Grid, SCSS</p>
+          <h3>Frontend &amp; Mobile</h3>
+          <ul class="skill-pills">
+            <li>React</li><li>React Native</li><li>React Router</li><li>Zustand</li><li>Redux</li><li>React Query</li><li>AG-Grid</li><li>ECharts</li><li>CodeMirror</li>
+          </ul>
         </article>
         <article class="skills-card">
-          <h3>Build &amp; observability</h3>
-          <p>Vite, Webpack, Yarn workspaces, GitHub Actions, Sentry, PostHog, Amplitude</p>
+          <h3>Design Systems &amp; Web</h3>
+          <ul class="skill-pills">
+            <li>CSS Design Tokens</li><li>Ant Design</li><li>styled-components</li><li>Storybook</li><li>ARIA Semantics</li><li>Technical SEO</li><li>Nonce CSP</li><li>Jinja2</li>
+          </ul>
         </article>
         <article class="skills-card">
-          <h3>Backend &amp; APIs</h3>
-          <p>Python, FastAPI, REST APIs, SQL, Jinja</p>
+          <h3>Backend &amp; Async</h3>
+          <ul class="skill-pills">
+            <li>FastAPI</li><li>SQLAdmin</li><li>SQLAlchemy</li><li>Alembic</li><li>Celery &amp; Beat</li><li>Flower</li><li>REST APIs</li><li>Stripe &amp; Dodo Webhooks</li><li>Google OAuth</li><li>Postmark</li><li>Node.js / Socket.IO</li><li>WebRTC</li>
+          </ul>
+        </article>
+        <article class="skills-card">
+          <h3>Databases &amp; Search</h3>
+          <ul class="skill-pills">
+            <li>PostgreSQL</li><li>Asyncpg</li><li>pg_trgm</li><li>Advisory Locks</li><li>Redis</li><li>Semantic &amp; Filter Search</li><li>IndexedDB</li>
+          </ul>
+        </article>
+        <article class="skills-card">
+          <h3>Testing, CI/CD &amp; AI Tooling</h3>
+          <ul class="skill-pills">
+            <li>Pytest</li><li>Vitest</li><li>React Testing Library</li><li>Jest</li><li>GitHub Actions CI/CD</li><li>Vite 8</li><li>Webpack</li><li>Yarn Workspaces</li><li>Docker</li><li>Ruff &amp; Mypy</li><li>Sentry</li><li>PostHog</li><li>Claude Code (Skills &amp; Rules)</li><li>Cursor</li>
+          </ul>
         </article>
       </div>
     </section>
@@ -285,23 +558,29 @@
           <p class="eyebrow">Education</p>
           <h3>IIIT Allahabad</h3>
           <p>B.Tech in Electronics and Communication Engineering · 2019–2023</p>
-          <ul><li>CGPA 8.56</li><li>JEE Main 2019 · 99.14 percentile</li></ul>
+          <ul>
+            <li>CGPA: <strong>8.49</strong></li>
+            <li>JEE Main 2019 · 99.14 percentile</li>
+          </ul>
         </article>
         <article class="credential">
           <p class="eyebrow">Competitive programming</p>
           <h3>LeetCode Knight</h3>
           <ul>
-            <li>Peak contest rating of 1923</li>
-            <li>Global rank 484 in Biweekly Contest 78 and 648 in Weekly Contest 297</li>
+            <li>Peak contest rating of <strong>1923</strong></li>
+            <li><a class="inline-link" href="https://leetcode.com/contest/biweekly-contest-78/ranking/20/" target="_blank" rel="noopener noreferrer">Global Rank 484 in Biweekly Contest 78</a> and 648 in Weekly Contest 297</li>
             <li>1,000+ problems solved across platforms</li>
             <li>GeeksForGeeks institute rank 1</li>
           </ul>
-          <a class="text-link" href="https://leetcode.com/15Sachin2000">View LeetCode profile <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="https://leetcode.com/15Sachin2000" target="_blank" rel="noopener noreferrer">View LeetCode profile <span aria-hidden="true">↗</span></a>
         </article>
         <article class="credential">
-          <p class="eyebrow">Campus leadership</p>
-          <h3>PRAYAAS &amp; College Sports Society</h3>
-          <p>Mentored children through PRAYAAS, a student-run nonprofit, and helped organize inter-college sports tournaments.</p>
+          <p class="eyebrow">Mentorship &amp; campus</p>
+          <h3>Leadership</h3>
+          <ul>
+            <li>Mentored 2 frontend interns at Synaptic through onboarding and daily reviews to full-time conversion.</li>
+            <li>Mentored children through PRAYAAS (student-run nonprofit) and organized inter-college sports tournaments at IIITA.</li>
+          </ul>
         </article>
       </div>
     </section>
@@ -311,23 +590,34 @@
         <div class="contact-copy">
           <p class="eyebrow">Contact</p>
           <h2 id="contact-title">Let’s talk.</h2>
-          <p>I’m open to frontend and mobile engineering roles.</p>
-          <a class="contact-email" href="mailto:2000sachinkanyal@gmail.com">2000sachinkanyal@gmail.com <span aria-hidden="true">↗</span></a>
+          <p>Open to Software Engineer II, Senior Frontend, Design Systems, and Full-Stack Product Engineering roles.</p>
+          <div class="email-row">
+            <a class="contact-email" href="mailto:2000sachinkanyal@gmail.com">2000sachinkanyal@gmail.com <span aria-hidden="true">↗</span></a>
+            <button class="copy-email" type="button" data-email="2000sachinkanyal@gmail.com">Copy email</button>
+          </div>
+          <span class="copy-feedback sr-only" role="status" aria-live="polite"></span>
+
+          <div class="contact-resumes" aria-label="Downloadable résumé">
+            <a href="assets/Sachin_Kanyal_FullStack_Resume.pdf" target="_blank" rel="noopener noreferrer">Download Résumé (PDF) ↗</a>
+          </div>
+
           <div class="contact-links">
-            <a href="https://www.linkedin.com/in/sachin-kanyal-15b636218/">LinkedIn <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/15Sachin2000">GitHub <span aria-hidden="true">↗</span></a>
-            <a href="tel:+916397659318">Phone <span aria-hidden="true">↗</span></a>
+            <a href="https://www.linkedin.com/in/sachin-kanyal-15b636218/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/15Sachin2000" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+            <a href="https://leetcode.com/15Sachin2000" target="_blank" rel="noopener noreferrer">LeetCode <span aria-hidden="true">↗</span></a>
+            <a href="tel:+916397659318">+91 63976 59318 <span aria-hidden="true">↗</span></a>
           </div>
         </div>
+
         <form class="contact-form" aria-label="Send a message" action="https://api.web3forms.com/submit" method="POST">
           <input type="hidden" name="access_key" value="51032458-fe31-464c-a240-5db887b11d1e">
           <input type="hidden" name="subject" value="New portfolio message for Sachin Kanyal">
           <input type="checkbox" name="botcheck" hidden>
           <div class="form-row">
-            <label for="name">Name <input id="name" name="name" type="text" autocomplete="name" required></label>
-            <label for="email">Email <input id="email" name="email" type="email" autocomplete="email" required></label>
+            <label for="name">Name <input id="name" name="name" type="text" autocomplete="name" required placeholder="Recruiter / Engineering Lead"></label>
+            <label for="email">Email <input id="email" name="email" type="email" autocomplete="email" required placeholder="name@company.com"></label>
           </div>
-          <label for="message">Message <textarea id="message" name="message" rows="4" required></textarea></label>
+          <label for="message">Message <textarea id="message" name="message" rows="4" required placeholder="Share role details, team context, or project questions..."></textarea></label>
           <button class="button button-primary" type="submit">Send message <span aria-hidden="true">↗</span></button>
           <p class="form-status" role="status"></p>
         </form>
@@ -336,8 +626,223 @@
   </main>
 
   <footer class="shell site-footer">
-    <p>© 2026 Sachin Kanyal</p>
+    <p>© 2026 Sachin Kanyal · Built with semantic HTML, modern CSS &amp; vanilla JS</p>
     <a href="#hero">Back to top <span aria-hidden="true">↑</span></a>
   </footer>
+
+  <!-- Accessible Architecture Inspector Dialog -->
+  <dialog class="modal-dialog case-dialog" id="case-dialog" aria-labelledby="case-dialog-title">
+    <div class="dialog-shell">
+      <header class="dialog-header">
+        <div>
+          <p class="eyebrow" id="case-dialog-eyebrow"></p>
+          <h3 id="case-dialog-title"></h3>
+        </div>
+        <button class="dialog-close" type="button" aria-label="Close architecture study">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+        </button>
+      </header>
+      <div class="dialog-body" id="case-dialog-body"></div>
+      <footer class="dialog-footer">
+        <button class="dialog-nav-btn" type="button" data-case-step="-1">← Previous</button>
+        <span class="dialog-counter" id="case-dialog-counter"></span>
+        <button class="dialog-nav-btn" type="button" data-case-step="1">Next →</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- Accessible Command Palette Dialog (⌘K) -->
+  <dialog class="modal-dialog cmd-dialog" id="cmd-dialog" aria-label="Quick navigation and actions">
+    <div class="cmd-shell">
+      <div class="cmd-input-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input class="cmd-input" id="cmd-input" type="text" placeholder="Jump to case study, section, résumé, or action…" autocomplete="off" spellcheck="false" aria-label="Filter quick commands">
+        <kbd class="cmd-esc">ESC</kbd>
+      </div>
+      <ul class="cmd-list" id="cmd-list" role="listbox" aria-label="Quick commands"></ul>
+    </div>
+  </dialog>
+
+  <!-- Case Study Templates (Single Source of Truth in DOM, Impact-Ordered) -->
+  <template data-case-id="native-app" data-eyebrow="Monorepo CI/CD &amp; Mobile FPS · Synaptic (vy-labs)" data-title="Monorepo CI Overhaul &amp; React Native 60 FPS">
+    <div class="case-study-modal">
+      <p class="case-headline">Cutting summed CI compute by ~95% &amp; eliminating mobile UI-thread stalls</p>
+      <p class="case-summary">Across a 6,100+ file monorepo, I consolidated 39 CI check jobs to 3 with dependency caching, led the Vite 8 (Rolldown) upgrade, and drove TypeScript Composite Mode via project-graph pruning (~75%+ faster local incremental <code>tsc</code>). On mobile, co-built the React Native app from scratch with a Zustand <code>withRenderQueue</code> render lock to hold 60 FPS and owned the RN 0.77.3 upgrade, Android 16 (API 36), and security compliance fixes.</p>
+      <figure class="benchmark">
+        <figcaption>React Native filter-interaction frame rate (FPS)</figcaption>
+        <div class="benchmark-row"><span>Before</span><span class="bar bar-before" style="--pct: 47.7%" aria-hidden="true"></span><strong>26.7 FPS</strong></div>
+        <div class="benchmark-row"><span>After</span><span class="bar bar-after" style="--pct: 100%" aria-hidden="true"></span><strong>56.0 FPS</strong></div>
+        <p>Feeds also lifted from 57.8 FPS with stalls to steady 60 FPS (&gt;90% fewer high-CPU episodes); summed CI runner compute fell ~95% (4h 40m → 12–19m across 39 → 3 check jobs).</p>
+      </figure>
+      <div class="case-metrics-bar">
+        <span class="proof-badge">39 → 3 CI check jobs (~95% compute cut)</span>
+        <span class="proof-badge">Vite 8 (Rolldown) + TS Composite Mode</span>
+        <span class="proof-badge">Android 16 (API 36) &amp; encrypted credentials</span>
+      </div>
+    </div>
+  </template>
+
+  <template data-case-id="billing-locks" data-eyebrow="Billing &amp; Concurrency · Synaptic (vy-labs)" data-title="Downgrade &amp; Seat-Limit Enforcement">
+    <div class="case-study-modal">
+      <p class="case-headline">Race-free entitlement &amp; API key enforcement across dual payment providers</p>
+      <p class="case-summary">Team admins schedule active seat selections ahead of billing-cycle downgrades or cancellations across both Stripe and DodoPayments. I engineered the webhook state machine, Alembic schema migrations, and concurrency controls so downgraded teams cannot retain excess seats, active API keys, or spend org credits even under concurrent webhook replays.</p>
+      <figure class="workflow">
+        <figcaption>Idempotent webhook-to-access enforcement</figcaption>
+        <ol>
+          <li><strong>Per-org PostgreSQL advisory locks</strong><span>Serializes scheduled seat updates against concurrent Stripe/DodoPayments webhook arrivals and idempotent replays.</span></li>
+          <li><strong>Instant seat &amp; API key suspension</strong><span>Revokes open invites, suspends excess member sessions, and blocks API key spend cleanly.</span></li>
+          <li><strong>Daily Celery reconciliation</strong><span>Audits organization entitlements against billing state and sends async Postmark status notices.</span></li>
+        </ol>
+      </figure>
+      <div class="case-metrics-bar">
+        <span class="proof-badge">Verified by 52 pytest specs</span>
+        <span class="proof-badge">Stripe + DodoPayments webhooks</span>
+        <span class="proof-badge">Idempotent replay protection</span>
+      </div>
+    </div>
+  </template>
+
+  <template data-case-id="ia-screener" data-eyebrow="Full-Stack Product Architecture · Synaptic (vy-labs)" data-title="Single-Tab IA &amp; Config Screener">
+    <div class="case-study-modal">
+      <p class="case-headline">One configurable schema engine, zero frontend deploys for new filters</p>
+      <p class="case-summary">Legacy multi-tab navigation duplicated query state across 10+ fragmented views and slowed feature work. I led a platform-wide Information Architecture consolidation into 14 single-tab React Router destinations (retiring 283 legacy files / 18,041 lines) and architected a config-driven AG-Grid Screener backed by server filter and column schemas, alongside ECharts Analytics, Lists, and Sharing modules.</p>
+      <figure class="workflow">
+        <figcaption>Server schema to routed workspace flow</figcaption>
+        <ol>
+          <li><strong>Backend schema contract</strong><span>Defines filter operators, rolling-metric columns, and AG-Grid cell metadata centrally.</span></li>
+          <li><strong>Dynamic React renderer</strong><span>Maps definitions into typed controls, multi-select exclusion panels, and virtualized grid rows.</span></li>
+          <li><strong>Single-tab IA shell</strong><span>Routes Explore, Screener, Analytics, Lists, and Sharing cleanly across 14 destinations.</span></li>
+        </ol>
+      </figure>
+      <div class="case-metrics-bar">
+        <span class="proof-badge">283 legacy files (18,041 lines) removed</span>
+        <span class="proof-badge">14 single-tab React Router views</span>
+        <span class="proof-badge">Zero frontend releases for new People/Company fields</span>
+      </div>
+    </div>
+  </template>
+
+  <template data-case-id="search-crux" data-eyebrow="Search, Entity Graph &amp; R&amp;D · Synaptic (vy-labs)" data-title="Exclusion Search, Ownership APIs &amp; CrUX Pipeline">
+    <div class="case-study-modal">
+      <p class="case-headline">High-throughput negative retrieval, multi-parent graphs &amp; domain qualification</p>
+      <p class="case-summary">Shipped an end-to-end search exclusion pipeline across FastAPI, PostgreSQL, and the semantic retriever, extended company-details APIs to support multi-parent and joint-venture ownership graphs without forcing a single ultimate parent, and prototyped a Google CrUX company-sourcing funnel.</p>
+      <figure class="workflow">
+        <figcaption>Exclusion resolution &amp; CrUX qualification flow</figcaption>
+        <ol>
+          <li><strong>Parallel async batch resolution</strong><span>Resolves up to 100 company names per async DB round-trip alongside prefix/<code>pg_trgm</code> autocomplete.</span></li>
+          <li><strong>Negative push-down &amp; semantic set-diff</strong><span>Applies negative filter push-downs and two-retrieval semantic set-diff verified by 105 automated tests.</span></li>
+          <li><strong>Ownership APIs &amp; CrUX prototype</strong><span>Scrubs internal IDs with rate-limit/credit guards + PostHog telemetry; CrUX deterministic + LLM gates qualified ~29% of evaluated net-new top-10M US domains.</span></li>
+        </ol>
+      </figure>
+      <div class="case-metrics-bar">
+        <span class="proof-badge">105 automated exclusion tests</span>
+        <span class="proof-badge">Up to 100 names / async DB round-trip</span>
+        <span class="proof-badge">~29% net-new CrUX domain yield</span>
+      </div>
+    </div>
+  </template>
+
+  <template data-case-id="admin-pipeline" data-eyebrow="Backend &amp; Scheduled Workers · trycanonical" data-title="trycanonical Admin &amp; Self-Healing Celery Beat">
+    <div class="case-study-modal">
+      <p class="case-headline">OAuth editorial control plane &amp; resilient weekly publishing automation</p>
+      <p class="case-summary">Built the standalone trycanonical Admin service from scratch (FastAPI, SQLAdmin, SQLAlchemy, Alembic, Google OAuth, Gemini AI draft autofill) and automated weekly funded-company publishing (30 seeds/week). When two scheduled Celery Beat runs silently skipped while workers reported healthy, I diagnosed stale idle Redis TCP sockets and hardened worker liveness end-to-end.</p>
+      <figure class="workflow">
+        <figcaption>Self-healing schedule &amp; editorial pipeline</figcaption>
+        <ol>
+          <li><strong>Distributed lock (<code>pg_try_advisory_lock</code>)</strong><span>Guarantees single-writer weekly execution evaluating up to 30 funded companies.</span></li>
+          <li><strong>Jittered retries &amp; observability</strong><span>Exponential jittered backoff (60 / 120 / 240s, max 3 retries) monitored via Flower and Sentry.</span></li>
+          <li><strong>Redis TCP keepalives &amp; 600s heartbeat</strong><span>Eliminated silent idle-socket disconnects and surfaced stale worker states automatically in health probes.</span></li>
+        </ol>
+      </figure>
+      <div class="case-metrics-bar">
+        <span class="proof-badge">30 seeds/week automated publishing</span>
+        <span class="proof-badge">600s worker freshness heartbeat</span>
+        <span class="proof-badge">Google OAuth + Gemini AI draft autofill</span>
+      </div>
+    </div>
+  </template>
+
+  <template data-case-id="design-systems" data-eyebrow="Design systems, SEO &amp; Security · Synaptic (vy-labs)" data-title="Canonical DS, attention-ui &amp; Guardrails">
+    <div class="case-study-modal">
+      <p class="case-headline">Token-parity across web apps &amp; emails, paired with Storybook, Vitest &amp; XSS gates</p>
+      <p class="case-summary">Marketing URLs, the authenticated application shell, and transactional emails previously drifted visually. I architected the single-token Canonical Design System (<code>theme.css</code> + Jinja2 macros) and co-developed <code>attention-ui</code> (wrapping Ant Design and styled-components in React + TypeScript) while enforcing accessibility, Technical SEO, and nonce CSP guardrails.</p>
+      <figure class="workflow">
+        <figcaption>Token-to-production &amp; pre-merge quality gates</figcaption>
+        <ol>
+          <li><strong>Single token source (Canonical DS)</strong><span>Unifies 41 marketing URLs, app shell, and 8 inline Postmark emails—guarded by 18 pytest token-parity tests.</span></li>
+          <li><strong><code>attention-ui</code> component library</strong><span>50 Storybook stories &amp; 55 Vitest/Testing Library specs verifying form error states and <code>aria-hidden</code> indicator semantics.</span></li>
+          <li><strong>SEO, Nonce CSP &amp; AI audits</strong><span>XML sitemaps, JSON-LD, <code>llms.txt</code>, Scalar OpenAPI 3.1, Claude Code a11y rules (<code>aria-label</code>, <code>role="alert"</code>, <code>aria-current</code>), and Jest XSS guards across 100+ UI components.</span></li>
+        </ol>
+      </figure>
+      <figure class="benchmark">
+        <figcaption>Shared design-system library bundle size via ESM &amp; tree-shaking (KB)</figcaption>
+        <div class="benchmark-row"><span>Before</span><span class="bar bar-before" style="--pct: 100%" aria-hidden="true"></span><strong>146 KB</strong></div>
+        <div class="benchmark-row"><span>After</span><span class="bar bar-after" style="--pct: 7.5%" aria-hidden="true"></span><strong>11 KB</strong></div>
+        <p>Shrunk shared UI package output by ~92% while isolating light/dark theme primitives in Storybook.</p>
+      </figure>
+    </div>
+  </template>
+
+  <template data-case-id="computer-remote" data-eyebrow="Independent Project · Cross-Platform Networking" data-title="Computer Remote — Ordered WebSocket Input &amp; Adaptive Preview">
+    <div class="case-study-modal">
+      <p class="case-headline">Keeping touch &amp; drag events responsive during live desktop preview</p>
+      <p class="case-summary">Built a local Wi-Fi trackpad, keyboard, and media remote for Mac and Windows with a native Kotlin Android client, Python host server, and responsive mobile browser controller. Touch and keyboard events flow on an ordered WebSocket stream so drag press, movement, and release events always execute sequentially while screen preview frames self-pace.</p>
+      <figure class="benchmark">
+        <figcaption>Completed screen preview requests per second (390 × 844 Chromium runs)</figcaption>
+        <div class="benchmark-row"><span>Before</span><span class="bar bar-before" style="--pct: 46.4%" aria-hidden="true"></span><strong>26 req/s</strong></div>
+        <div class="benchmark-row"><span>After</span><span class="bar bar-after" style="--pct: 100%" aria-hidden="true"></span><strong>56 req/s</strong></div>
+        <p>Adaptive frame pacing dynamically schedules the next frame from the prior request duration.</p>
+      </figure>
+      <figure class="case-media">
+        <div>
+          <img src="assets/computer-remote-keyboard.webp" width="390" height="1119" loading="lazy" decoding="async" alt="Computer Remote mobile keyboard panel with live typing and shortcut controls">
+          <img src="assets/computer-remote-media.webp" width="390" height="844" loading="lazy" decoding="async" alt="Computer Remote mobile media panel with playback and volume buttons">
+        </div>
+        <figcaption>Mobile browser interface (<a class="inline-link" href="https://computer-remote.vercel.app/" target="_blank" rel="noopener noreferrer">computer-remote.vercel.app ↗</a>)</figcaption>
+      </figure>
+    </div>
+  </template>
+
+  <template data-case-id="ssb-command-prep" data-eyebrow="Featured Independent Project · Live on Vercel" data-title="SSB Command Prep — Real-Time Simulator &amp; AI Assessor">
+    <div class="case-study-modal">
+      <p class="case-headline">Paper-first timed simulator with privacy-isolated Gemini Multimodal &amp; offline OCR fallback</p>
+      <p class="case-summary">Designed for authentic Indian Armed Forces SSB preparation without backend bottlenecks or shared API quota limits. Candidates take timed drills under real audio cues, write answers on physical A4 paper, upload photos of their sheets (or dictate/type), and get scored across all 15 Officer-Like Qualities (OLQs).</p>
+      <figure class="workflow">
+        <figcaption>Paper-first assessment &amp; dual-path evaluation architecture</figcaption>
+        <ol>
+          <li><strong>Authentic timed drills &amp; unseen tracking</strong><span>350 OIR (26 sets + cropped cube diagrams), 6 PPDT, 96 sealed TAT, 567 WAT (15s projector), 420 SRT, 4 SVG GPE maps, and retroactive unseen prioritization in <code>IndexedDB v2</code>.</span></li>
+          <li><strong>Primary: Browser-direct Gemini Multimodal</strong><span>Sends stimulus + handwritten sheet photos using the user's own <code>localStorage</code> key with in-flight mutex locks, <code>45s/75s</code> timeouts, and automatic <code>404/503/429</code> failover.</span></li>
+          <li><strong>Offline fallback &amp; Call-Up Extractor</strong><span>Falls back to Canvas grayscale preprocessing + Tesseract.js OCR + a local DIPR 15-OLQ rubric engine; also includes an AI Call-Up Letter PDF/Photo Extractor Modal.</span></li>
+        </ol>
+      </figure>
+      <div class="case-metrics-bar">
+        <span class="proof-badge">Zero shared DB / 100% browser-isolated</span>
+        <span class="proof-badge">IndexedDB v2 pending draft auto-recovery</span>
+        <span class="proof-badge"><a class="inline-link" href="https://ssb-command-prep.vercel.app/" target="_blank" rel="noopener noreferrer">Open ssb-command-prep.vercel.app ↗</a></span>
+      </div>
+    </div>
+  </template>
+
+  <template data-case-id="code-200" data-eyebrow="Independent Project · Real-Time Systems" data-title="Code 200 — Collaborative Code Editor &amp; WebRTC Rooms">
+    <div class="case-study-modal">
+      <p class="case-headline">Low-latency multi-user editing, room chat &amp; peer-to-peer video</p>
+      <p class="case-summary">A collaborative browser workspace built for pair programming and technical interviews. Developers join shared room IDs to co-edit syntax-highlighted code in CodeMirror, converse over peer-to-peer WebRTC video/audio streams, and exchange live room chat synced via Socket.IO and Node.js.</p>
+      <figure class="workflow">
+        <figcaption>Room synchronization architecture</figcaption>
+        <ol>
+          <li><strong>Room state sync (Socket.IO)</strong><span>Broadcasts document deltas, active language mode, and room chat events across connected peers.</span></li>
+          <li><strong>Peer-to-peer media (WebRTC)</strong><span>Signaling channel establishes direct audio/video streams inside the collaborative workspace.</span></li>
+          <li><strong>Editor surface (CodeMirror)</strong><span>Provides multi-language syntax highlighting and instant room-wide editor parity.</span></li>
+        </ol>
+      </figure>
+      <div class="case-metrics-bar">
+        <span class="proof-badge">Node.js + Socket.IO + WebRTC</span>
+        <span class="proof-badge"><a class="inline-link" href="https://github.com/15Sachin2000/code-200" target="_blank" rel="noopener noreferrer">github.com/15Sachin2000/code-200 ↗</a></span>
+      </div>
+    </div>
+  </template>
 </body>
 </html>
