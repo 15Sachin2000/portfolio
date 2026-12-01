@@ -307,12 +307,12 @@
     <header class="cv-header">
       <div>
         <h1>Sachin Kanyal</h1>
-        <div class="role">Software Engineer II · Frontend Platform</div>
-        <div class="tagline">Build tooling, performance, React & React Native</div>
+        <div class="role">Software Engineer II · Frontend, React Native &amp; Full-Stack</div>
+        <div class="tagline">React, React Native, design systems, FastAPI, Celery &amp; PostgreSQL</div>
       </div>
       <div class="contact-col">
         <div><span class="label">Email</span> <a href="mailto:2000sachinkanyal@gmail.com">2000sachinkanyal@gmail.com</a></div>
-        <div><span class="label">Phone</span> <a href="tel:+916397659318">+91 639 765 9318</a></div>
+        <div><span class="label">Phone</span> <a href="tel:+916397659318">+91 6397659318</a></div>
         <div><span class="label">GitHub</span> <a href="https://github.com/15Sachin2000">github.com/15Sachin2000</a></div>
         <div><span class="label">LinkedIn</span> <a href="https://www.linkedin.com/in/sachin-kanyal-15b636218/">linkedin.com/in/sachin-kanyal</a></div>
         <div><span class="label">Location</span> Gurugram, India</div>
@@ -329,16 +329,14 @@
           <span class="exp-date">Jul 2024 – Present</span>
         </div>
         <div class="exp-company">Synaptic (vy-labs)</div>
-        <div class="exp-context">B2B fintech platform for institutional investors</div>
+        <div class="exp-context">Institutional investor intelligence &amp; trycanonical B2B company discovery platform</div>
         <ul class="exp-bullets">
-          <li>Led a CI/CD and build pipeline overhaul, reducing pipeline runtime by 95% (4h 40m &rarr; 12m) and cutting parallel jobs from 39 to 3 through lint caching, dependency reuse, and Vite v8 upgrades.</li>
-          <li>Led platform-wide IA redesign to single-tab navigation across 10+ core views, delivering core Analytics, List, and Screener workflows.</li>
-          <li>Architected a highly configurable Screener platform with backend-driven filters, dynamic columns, and persistent views using <strong>AG-Grid</strong> for data-intensive layouts.</li>
-          <li>Restructured monorepo build architecture (6,100+ files) to TypeScript Composite Mode, reducing build and tsc check times by 75% (saving ~5 minutes/build) across local and CI loops.</li>
-          <li>Owned the React Native mobile app lifecycle — upgraded RN to 0.77.3, optimized filter performance (JS FPS from 26.7 to 56), and resolved app security compliance.</li>
-          <li>Standardized JSON API contracts and guidelines between frontend and backend teams, reducing integration bugs and streamlining workflows.</li>
-          <li>Built end-to-end full-stack flows for a secondary product (trycanonical) using Python/FastAPI and Jinja templates; leveraged Claude Code to accelerate implementation, refactoring, debugging, and rapid stack adoption.</li>
-          <li>Mentored 2 frontend interns through onboarding and code reviews, leading to their conversion to full-time engineers.</li>
+          <li>Built the standalone <strong>trycanonical Admin</strong> portal (FastAPI, SQLAdmin, SQLAlchemy, Alembic, Google OAuth, Gemini API) and automated weekly publishing (30 companies/week via Celery Beat, Postgres advisory locks, jittered retries, Flower, Sentry, Redis keepalives, and 600s heartbeat checks).</li>
+          <li>Owned subscription downgrade and seat-limit enforcement across Stripe/DodoPayments webhooks (Alembic migrations, per-org PG advisory locks, API key suspension, daily Celery checks), and engineered search exclusion (eliminating 4M-row autocomplete timeouts, 100-company batch lookups), shared per-org Redis rate limiting, and a Google CrUX sourcing prototype (~29% yield, 150K entities/mo).</li>
+          <li>Led platform-wide IA redesign across 14 React Router routes (retiring 283 legacy files / 18,041 lines) and built a config-driven <strong>AG-Grid Screener</strong> launching People and Company search filters without frontend releases.</li>
+          <li>Created the unified <strong>Canonical Design System</strong> (CSS tokens, Tailwind CSS, Jinja2 macros across 41 URLs, app shell, 8 Postmark emails), co-developed <strong>tuxedo-v2</strong> &amp; <strong>attention-ui</strong> (Storybook, Vitest), and shipped XML sitemaps, JSON-LD, nonce CSP, and Jest XSS guards across 100+ UI components.</li>
+          <li>Owned the <strong>React Native (iOS &amp; Android)</strong> lifecycle: RN 0.77.3 &amp; Android 16KB page-size upgrade (26.7 → 56 FPS, Android 16 / API 36), <strong>SOC 2</strong> VAPT hardening (Keychain/Keystore AES-GCM MMKV, POST PKCE, App Links, ATS), unified V7 analytics, Google/Microsoft SSO, and an iOS Home Screen Search Widget.</li>
+          <li>Led the <strong>Vite 8 (Rolldown)</strong> upgrade (~20s builds across 10k+ modules) and <strong>TypeScript Composite Mode</strong> (75% faster local tsc across 6,100+ files), helped consolidate CI (39 matrix jobs to 3, cutting compute ~93% from 4h 40m to 19 min), and mentored 2 interns to full-time conversion.</li>
         </ul>
       </div>
 
@@ -349,10 +347,9 @@
         </div>
         <div class="exp-company">Synaptic (vy-labs)</div>
         <ul class="exp-bullets">
-          <li>Led the Vite migration and Webpack build optimization, cutting dev startup times by 50%, production bundle sizes by 30% via ESM adoption, and reducing legacy initial bundle load times by 60%.</li>
-          <li>Co-built the company's React Native mobile app from scratch in a 3-developer team.</li>
-          <li>Co-developed tuxedo-v2, the in-house design system, authoring reusable components and shipping Figma-to-production features including screeners, company page, drawers, and modals.</li>
-          <li>Translated Figma designs into reusable React components for multiple production features, collaborating closely with product designers to maintain design-system fidelity.</li>
+          <li>Migrated web apps from Webpack to <strong>Vite</strong> (ESM &amp; tree-shaking), cutting build times by 50%, shrinking page bundles by 30%, and reducing the shared design-system bundle from 146KB to 11KB.</li>
+          <li>Co-built the <strong>React Native mobile app</strong> from scratch in a 3-developer team with web parity, implementing <strong>Render Locks</strong> (Zustand transient lock, React startTransition, FlatList windowing) to cut high-CPU spikes by &gt;90% and sustain 60 FPS scrolling, while scaling Android OkHttp concurrency from 5 to 64 req/host and converting ScrollViews to FlatList + native charts.</li>
+          <li>Co-developed <strong>tuxedo-v2</strong> and shipped responsive Figma-to-production React UI modules (screeners, company profiles, drawers, modals) connected to live REST APIs with Redux and React Query.</li>
         </ul>
       </div>
 
@@ -363,8 +360,7 @@
         </div>
         <div class="exp-company">Synaptic (vy-labs)</div>
         <ul class="exp-bullets">
-          <li>Implemented client-side event tracking for analytics and onboarded new alternative datasources with end-to-end UI rendering.</li>
-          <li>Resolved bugs across Web, Chrome Extension, and Admin products; shipped responsive pages from Figma with REST API integrations.</li>
+          <li>Onboarded new alternative data sources end-to-end with REST APIs and responsive Figma-to-React pages, built CRM notes and Glassdoor signal cards across Mobile and Web, instrumented client-side analytics tracking, and resolved bugs across Web, Chrome Extension, and Admin products.</li>
         </ul>
       </div>
     </section>
@@ -375,11 +371,20 @@
 
       <div class="proj-entry">
         <div>
-          <span class="proj-name">tuxedo-v2</span>
-          <span class="proj-label">Internal</span>
+          <span class="proj-name">Computer Remote</span>
+          <span class="proj-label">Cross-Device</span>
         </div>
-        <div class="proj-stack">React · TypeScript · Storybook · Webpack / Vite · Tree-Shaking</div>
-        <p class="proj-desc">Shared component library used across the platform. Built reusable components shipped by other teams, documented in Storybook for design review. Owned the build configuration — set up tree-shaking and migrated the bundler, reducing bundle from 146KB to 11KB.</p>
+        <div class="proj-stack">Kotlin · Python · JavaScript · Ordered WebSockets · Local HTTPS</div>
+        <p class="proj-desc">Local Wi-Fi trackpad, live keyboard, media, and app-launcher remote for Mac and Windows with a native Kotlin Android client and browser controller, scaling screen preview from 26 to 56 req/s via adaptive pacing.</p>
+      </div>
+
+      <div class="proj-entry">
+        <div>
+          <span class="proj-name">SSB Command Prep</span>
+          <span class="proj-label">Live on Vercel</span>
+        </div>
+        <div class="proj-stack">Vanilla JS · IndexedDB v2 · Gemini Multimodal · Tesseract.js OCR · Web Audio API · SVG Maps</div>
+        <p class="proj-desc">100% static, privacy-isolated 5-day SSB simulator &amp; 15-OLQ evaluator across OIR (350), PPDT (6), TAT (96), WAT (567), SRT (420), GPE (4 SVG maps), Lecturette (32), GD (6), and Call-Up Dossier extraction with browser-direct Gemini grading and offline OCR fallback.</p>
       </div>
 
       <div class="proj-entry">
@@ -387,7 +392,7 @@
           <span class="proj-name">Code 200</span>
           <span class="proj-label">Side Project</span>
         </div>
-        <div class="proj-stack">Node.js · Express · Socket.io · PeerJS · CodeMirror</div>
+        <div class="proj-stack">Node.js · Express · Socket.io · WebRTC · CodeMirror</div>
         <p class="proj-desc">Real-time collaborative code editor with WebRTC video calling and live chat. Multiple users edit code simultaneously with syntax highlighting via CodeMirror and syncing through Socket.io.</p>
       </div>
     </section>
@@ -397,13 +402,13 @@
       <h2 class="section-title">Skills</h2>
       <div class="skills-grid">
         <span class="skill-category">Languages</span>
-        <span class="skill-list">TypeScript, JavaScript (ES6+), Python, HTML5, CSS3 / SCSS, SQL, C++</span>
+        <span class="skill-list">TypeScript, JavaScript (ES6+), Python, SQL, HTML5, CSS3 / SCSS, C++</span>
 
-        <span class="skill-category">Frontend</span>
-        <span class="skill-list">React, Redux, React Native, React Query, Tailwind CSS, Ant Design, Storybook, AG-Grid</span>
+        <span class="skill-category">Frontend &amp; Mobile</span>
+        <span class="skill-list">React, React Native (0.77.3, Hermes), React Router, Zustand, Redux, React Query, Tailwind CSS, AG-Grid, ECharts, Ant Design, styled-components, Storybook, MMKV, Keychain/Keystore</span>
 
-        <span class="skill-category">Build, DevOps & AI</span>
-        <span class="skill-list">Git, Cursor, Claude Code, Vite, Webpack, GitHub Actions CI/CD, Sentry, Performance Optimization, Design Systems</span>
+        <span class="skill-category">Backend &amp; Infra</span>
+        <span class="skill-list">FastAPI, SQLAdmin, SQLAlchemy, Alembic, Celery, PostgreSQL, Redis, Vite 8 (Rolldown), Webpack, GitHub Actions CI/CD, Vitest, Jest, Pytest, Sentry, PostHog, Claude Code, Cursor</span>
       </div>
     </section>
 
@@ -415,7 +420,7 @@
         <span class="edu-date">2019 – 2023</span>
       </div>
       <div class="edu-degree">B.Tech in Electronics and Communication Engineering</div>
-      <div class="edu-meta">CGPA: 8.56 · JEE Mains 2019: 99.14 percentile (1.2M+ candidates)</div>
+      <div class="edu-meta">CGPA: 8.49 · JEE Mains 2019: 99.14 percentile (1.2M+ candidates)</div>
     </section>
 
     <!-- Achievements -->
