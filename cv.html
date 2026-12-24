@@ -24,7 +24,7 @@
       --page-min-h: 297mm;
     }
 
-    html { font-size: 10.5px; }
+    html { font-size: 9.8px; }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -283,15 +283,20 @@
 
     /* ── Print Styles ── */
     @media print {
-      html { font-size: 10.5px; }
-      body { background: #fff; }
+      html { font-size: 8.85px; }
+      body { background: #fff; line-height: 1.38; }
       .page {
         margin: 0;
-        padding: 28px 32px 24px;
+        padding: 18px 26px 14px;
         box-shadow: none;
         width: 100%;
         min-height: auto;
       }
+      .cv-header { padding-bottom: 10px; margin-bottom: 11px; }
+      .section { margin-bottom: 9px; }
+      .exp-entry { margin-bottom: 8px; }
+      .proj-entry { margin-bottom: 7px; }
+      .exp-bullets li { margin-bottom: 2px; line-height: 1.36; }
       a { color: var(--text-body) !important; }
       @page {
         size: A4;
@@ -307,8 +312,8 @@
     <header class="cv-header">
       <div>
         <h1>Sachin Kanyal</h1>
-        <div class="role">Software Engineer II · Frontend, React Native &amp; Full-Stack</div>
-        <div class="tagline">React, React Native, design systems, FastAPI, Celery &amp; PostgreSQL</div>
+        <div class="role">SDE II · Frontend, React Native &amp; Full-Stack</div>
+        <div class="tagline">React, React Native (New Arch), design systems, FastAPI, Celery, PostgreSQL &amp; LangGraph</div>
       </div>
       <div class="contact-col">
         <div><span class="label">Email</span> <a href="mailto:2000sachinkanyal@gmail.com">2000sachinkanyal@gmail.com</a></div>
@@ -325,14 +330,14 @@
 
       <div class="exp-entry">
         <div class="exp-row">
-          <span class="exp-role">Software Engineer II</span>
+          <span class="exp-role">SDE II</span>
           <span class="exp-date">Jul 2024 – Present</span>
         </div>
         <div class="exp-company">Synaptic (vy-labs)</div>
         <div class="exp-context">Institutional investor intelligence &amp; trycanonical B2B company discovery platform</div>
         <ul class="exp-bullets">
           <li>Built the standalone <strong>trycanonical Admin</strong> portal (FastAPI, SQLAdmin, SQLAlchemy, Alembic, Google OAuth, Gemini API) and automated weekly publishing (30 companies/week via Celery Beat, Postgres advisory locks, jittered retries, Flower, Sentry, Redis keepalives, and 600s heartbeat checks).</li>
-          <li>Owned subscription downgrade and seat-limit enforcement across Stripe/DodoPayments webhooks (Alembic migrations, per-org PG advisory locks, API key suspension, daily Celery checks), and engineered search exclusion (eliminating 4M-row autocomplete timeouts, 100-company batch lookups), shared per-org Redis rate limiting, and a Google CrUX sourcing prototype (~29% yield, 150K entities/mo).</li>
+          <li>Owned subscription downgrade &amp; seat-limit enforcement (Stripe/Dodo webhooks, PG advisory locks, API key suspension, Celery checks), search exclusion (4M-row fix, 100-company batches), <strong>LangGraph + Gemini</strong> search chat, Redis rate limits, and CrUX sourcing (~29%, 150K/mo).</li>
           <li>Led platform-wide IA redesign across 14 React Router routes (retiring 283 legacy files / 18,041 lines) and built a config-driven <strong>AG-Grid Screener</strong> launching People and Company search filters without frontend releases.</li>
           <li>Created the unified <strong>Canonical Design System</strong> (CSS tokens, Tailwind CSS, Jinja2 macros across 41 URLs, app shell, 8 Postmark emails), co-developed <strong>tuxedo-v2</strong> &amp; <strong>attention-ui</strong> (Storybook, Vitest), and shipped XML sitemaps, JSON-LD, nonce CSP, and Jest XSS guards across 100+ UI components.</li>
           <li>Owned the <strong>React Native (iOS &amp; Android)</strong> lifecycle: RN 0.77.3 &amp; Android 16KB page-size upgrade (26.7 → 56 FPS, Android 16 / API 36), <strong>SOC 2</strong> VAPT hardening (Keychain/Keystore AES-GCM MMKV, POST PKCE, App Links, ATS), unified V7 analytics, Google/Microsoft SSO, and an iOS Home Screen Search Widget.</li>
@@ -342,7 +347,7 @@
 
       <div class="exp-entry">
         <div class="exp-row">
-          <span class="exp-role">Software Engineer I</span>
+          <span class="exp-role">SDE I</span>
           <span class="exp-date">Jul 2023 – Jun 2024</span>
         </div>
         <div class="exp-company">Synaptic (vy-labs)</div>
@@ -355,7 +360,7 @@
 
       <div class="exp-entry">
         <div class="exp-row">
-          <span class="exp-role">Software Engineering Intern</span>
+          <span class="exp-role">SDE Intern</span>
           <span class="exp-date">Jan 2023 – Jun 2023</span>
         </div>
         <div class="exp-company">Synaptic (vy-labs)</div>
@@ -368,6 +373,15 @@
     <!-- Projects -->
     <section class="section">
       <h2 class="section-title">Projects</h2>
+
+      <div class="proj-entry">
+        <div>
+          <span class="proj-name">AstroCall</span>
+          <span class="proj-label">RN New Arch · v1.0.8</span>
+        </div>
+        <div class="proj-stack">React Native 0.89 (Fabric, TurboModules) · Kotlin · WebRTC · Android NSD · WebSockets · Zustand</div>
+        <p class="proj-desc">Zero-cloud local P2P Android video calling over Wi-Fi/Hotspot (no STUN/TURN) with Codegen bridge, hardware AEC/NS, draggable PiP swap, HTTPS App Links, 25s ICE-restart reconnect, and foreground service ringing. Verified on Pixel 7 + RMX3851 (15 Jest + 10 Kotlin tests).</p>
+      </div>
 
       <div class="proj-entry">
         <div>
@@ -402,13 +416,13 @@
       <h2 class="section-title">Skills</h2>
       <div class="skills-grid">
         <span class="skill-category">Languages</span>
-        <span class="skill-list">TypeScript, JavaScript (ES6+), Python, SQL, HTML5, CSS3 / SCSS, C++</span>
+        <span class="skill-list">TypeScript, JavaScript (ES6+), Python, SQL, Kotlin, HTML5, CSS3 / SCSS, C++</span>
 
         <span class="skill-category">Frontend &amp; Mobile</span>
-        <span class="skill-list">React, React Native (0.77.3, Hermes), React Router, Zustand, Redux, React Query, Tailwind CSS, AG-Grid, ECharts, Ant Design, styled-components, Storybook, MMKV, Keychain/Keystore</span>
+        <span class="skill-list">React, React Native (0.89 New Arch, 0.77.3 Hermes), Fabric &amp; TurboModules, Android NSD, WebRTC, React Router, Zustand, Redux, React Query, Tailwind CSS, AG-Grid, ECharts, Ant Design, styled-components, Storybook, MMKV, Keychain/Keystore</span>
 
         <span class="skill-category">Backend &amp; Infra</span>
-        <span class="skill-list">FastAPI, SQLAdmin, SQLAlchemy, Alembic, Celery, PostgreSQL, Redis, Vite 8 (Rolldown), Webpack, GitHub Actions CI/CD, Vitest, Jest, Pytest, Sentry, PostHog, Claude Code, Cursor</span>
+        <span class="skill-list">Node.js, Express.js, FastAPI, SQLAdmin, SQLAlchemy, Alembic, Celery, PostgreSQL, MongoDB, Redis, LangGraph, Gemini API, WebSockets, Socket.IO, Vite 8 (Rolldown), Webpack, GitHub Actions CI/CD, Vitest, Jest, Pytest, JUnit, Sentry, PostHog, Claude Code, Cursor</span>
       </div>
     </section>
 

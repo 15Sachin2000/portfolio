@@ -32,6 +32,18 @@ window.matchMedia('(min-width: 780px)').addEventListener('change', () => {
   if (menuDrawer) menuDrawer.open = false;
 });
 
+/* ── Dynamic Tenure Label (since Jan 2023) ── */
+const tenureLabel = document.getElementById('tenure-label');
+if (tenureLabel) {
+  const now = new Date();
+  const months = (now.getFullYear() - 2023) * 12 + now.getMonth();
+  const yrs = Math.floor(months / 12);
+  const rem = months % 12;
+  if (yrs >= 1) {
+    tenureLabel.textContent = rem === 0 ? `${yrs} yrs` : rem >= 10 ? `~${yrs + 1} yrs` : `${yrs} yrs ${rem} mos`;
+  }
+}
+
 /* ── Color Theme Toggle ── */
 const themeToggle = document.querySelector('.theme-toggle');
 let toggleThemeAction = null;
@@ -73,7 +85,8 @@ if (themeToggle && CSS.supports('color', 'light-dark(white, black)')) {
   themeToggle.addEventListener('click', toggleThemeAction);
   systemDark.addEventListener('change', updateThemeControl);
   updateThemeControl();
-  themeToggle.hidden = false;
+} else if (themeToggle) {
+  themeToggle.hidden = true;
 }
 
 /* ── Production Case Studies Filter ── */
@@ -81,7 +94,6 @@ const filterBar = document.querySelector('.filter-bar');
 const projectCards = Array.from(document.querySelectorAll('#professional-grid .work-card'));
 
 if (filterBar && projectCards.length > 0) {
-  filterBar.hidden = false;
   const buttons = Array.from(filterBar.querySelectorAll('.filter-chip'));
 
   buttons.forEach((button) => {
@@ -98,12 +110,12 @@ if (filterBar && projectCards.length > 0) {
   });
 }
 
-/* ── Experience Track Filter ── */
+/* ── Experience Track Filter (with grouped headings) ── */
 const expFilter = document.querySelector('.exp-filter');
 const trackItems = Array.from(document.querySelectorAll('.swe2-bullets li[data-track]'));
+const bulletGroups = Array.from(document.querySelectorAll('.bullet-group[data-group]'));
 
 if (expFilter && trackItems.length > 0) {
-  expFilter.hidden = false;
   const trackButtons = Array.from(expFilter.querySelectorAll('[data-exp-track]'));
 
   trackButtons.forEach((button) => {
@@ -116,25 +128,55 @@ if (expFilter && trackItems.length > 0) {
         const visible = selected === 'all' || tracks.includes(selected);
         item.classList.toggle('is-hidden', !visible);
       });
-    });
-  });
-}
 
-/* ── SSB Command Prep Browser Frame Preview Switcher ── */
-const previewTabs = Array.from(document.querySelectorAll('.preview-tab'));
-const previewPanels = Array.from(document.querySelectorAll('.preview-image'));
-
-if (previewTabs.length > 0 && previewPanels.length > 0) {
-  previewTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const target = tab.dataset.previewTarget;
-      previewTabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
-      previewPanels.forEach((panel) => {
-        panel.hidden = panel.dataset.previewPanel !== target;
+      bulletGroups.forEach((group) => {
+        const hasVisible = group.querySelectorAll('li[data-track]:not(.is-hidden)').length > 0;
+        group.classList.toggle('is-hidden', !hasVisible);
       });
     });
   });
 }
+
+/* ── Accessible Tabbed Screenshot Switchers (AstroCall & SSB Command Prep) ── */
+document.querySelectorAll('[data-preview-group]').forEach((group) => {
+  const groupName = group.dataset.previewGroup;
+  const zoomLink = document.querySelector(`[data-zoom-for="${groupName}"]`);
+  const tabs = Array.from(group.querySelectorAll('.preview-tab'));
+  const panels = Array.from(group.querySelectorAll('.preview-image'));
+  if (tabs.length === 0 || panels.length === 0) return;
+
+  const activateTab = (targetTab, focusTab = false) => {
+    const target = targetTab.dataset.previewTarget;
+    tabs.forEach((t) => {
+      const active = t === targetTab;
+      t.setAttribute('aria-selected', String(active));
+      t.tabIndex = active ? 0 : -1;
+    });
+    panels.forEach((panel) => {
+      const active = panel.dataset.previewPanel === target;
+      panel.classList.toggle('is-active', active);
+      panel.setAttribute('aria-hidden', String(!active));
+      if (active && zoomLink) zoomLink.href = panel.getAttribute('src') || '#';
+    });
+    if (focusTab) targetTab.focus();
+  };
+
+  tabs.forEach((tab, idx) => {
+    tab.tabIndex = idx === 0 ? 0 : -1;
+    tab.addEventListener('click', () => activateTab(tab));
+    tab.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      const delta = event.key === 'ArrowRight' ? 1 : -1;
+      const next = tabs[(idx + delta + tabs.length) % tabs.length];
+      activateTab(next, true);
+    });
+  });
+
+  panels.forEach((panel, idx) => {
+    panel.setAttribute('aria-hidden', String(idx !== 0));
+  });
+});
 
 /* ── Accessible Architecture Inspector (<dialog>) ── */
 const caseDialog = document.getElementById('case-dialog');
@@ -185,6 +227,14 @@ caseDialog?.querySelectorAll('[data-case-step]').forEach((btn) => {
   });
 });
 
+caseDialog?.addEventListener('keydown', (event) => {
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    const step = event.key === 'ArrowRight' ? 1 : -1;
+    const nextIndex = (currentCaseIndex + step + caseIds.length) % caseIds.length;
+    openCaseStudy(caseIds[nextIndex]);
+  }
+});
+
 caseDialog?.addEventListener('click', (event) => {
   if (event.target === caseDialog) {
     caseDialog.close();
@@ -232,17 +282,21 @@ const COMMANDS = [
     kind: 'Architecture',
     run: () => openCaseStudy(tpl.dataset.caseId),
   })),
-  {title: 'Download Full-Stack Résumé (PDF)', kind: 'Résumé', run: () => window.open('assets/Sachin_Kanyal_FullStack_Resume.pdf', '_blank', 'noopener')},
-  {title: 'Download Frontend Résumé (PDF)', kind: 'Résumé', run: () => window.open('assets/Sachin_Kanyal_Frontend_Resume.pdf', '_blank', 'noopener')},
-  {title: 'Download React Native Résumé (PDF)', kind: 'Résumé', run: () => window.open('assets/Sachin_Kanyal_React_Native_Resume.pdf', '_blank', 'noopener')},
+  {title: 'Download Résumé (Full-Stack PDF)', kind: 'Résumé', run: () => window.open('assets/Sachin_Kanyal_FullStack_Resume.pdf', '_blank', 'noopener')},
+  {title: 'Open Printable Web CV', kind: 'Résumé', run: () => window.open('cv.html', '_blank', 'noopener')},
+  {title: 'AstroCall — View on GitHub', kind: 'Project', run: () => window.open('https://github.com/15Sachin2000/AstroCall', '_blank', 'noopener')},
+  {title: 'AstroCall — Download Android APK (v1.0.8)', kind: 'Project', run: () => window.open('https://github.com/15Sachin2000/AstroCall/releases/download/v1.0.8/AstroCall-release.apk', '_blank', 'noopener')},
+  {title: 'AstroCall — Watch Two-Device Demo Video', kind: 'Project', run: () => window.open('https://github.com/15Sachin2000/AstroCall/releases/download/v1.0.8/AstroCall-two-device-demo.mp4', '_blank', 'noopener')},
   {title: 'Open Computer Remote Site', kind: 'Project', run: () => window.open('https://computer-remote.vercel.app/', '_blank', 'noopener')},
   {title: 'Launch SSB Command Prep (Live App)', kind: 'Project', run: () => window.open('https://ssb-command-prep.vercel.app/', '_blank', 'noopener')},
   {title: 'View SSB Command Prep on GitHub', kind: 'Project', run: () => window.open('https://github.com/15Sachin2000/ssb-command-prep', '_blank', 'noopener')},
+  {title: 'View Code 200 on GitHub', kind: 'Project', run: () => window.open('https://github.com/15Sachin2000/code-200', '_blank', 'noopener')},
   {title: 'Jump to Overview & Measured Impact', kind: 'Section', run: () => document.getElementById('about')?.scrollIntoView()},
   {title: 'Jump to Production Engineering', kind: 'Section', run: () => document.getElementById('work')?.scrollIntoView()},
   {title: 'Jump to Independent Projects', kind: 'Section', run: () => document.getElementById('projects')?.scrollIntoView()},
   {title: 'Jump to Experience', kind: 'Section', run: () => document.getElementById('experience')?.scrollIntoView()},
   {title: 'Jump to Technical Skills', kind: 'Section', run: () => document.getElementById('skills')?.scrollIntoView()},
+  {title: 'Jump to Education & Achievements', kind: 'Section', run: () => document.getElementById('achievements')?.scrollIntoView()},
   {title: 'Jump to Contact', kind: 'Section', run: () => document.getElementById('contact')?.scrollIntoView()},
   {title: 'Copy email (2000sachinkanyal@gmail.com)', kind: 'Action', run: () => document.querySelector('.copy-email')?.click()},
   ...(toggleThemeAction ? [{title: 'Toggle Light / Dark theme', kind: 'Theme', run: () => toggleThemeAction()}] : []),
@@ -262,7 +316,7 @@ function renderCommandList(query = '') {
   if (filteredCommands.length === 0) {
     const empty = document.createElement('li');
     empty.className = 'cmd-empty';
-    empty.textContent = 'No matching sections or architecture studies.';
+    empty.textContent = 'No matching sections, projects, or résumés.';
     cmdList.replaceChildren(empty);
     return;
   }
@@ -311,12 +365,10 @@ function openCommandPalette() {
 }
 
 if (cmdTrigger && cmdDialog) {
-  cmdTrigger.hidden = false;
   cmdTrigger.addEventListener('click', openCommandPalette);
-
   cmdInput?.addEventListener('input', () => renderCommandList(cmdInput.value));
 
-  cmdInput?.addEventListener('keydown', (event) => {
+  cmdDialog.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
       event.preventDefault();
       cmdDialog.close();
@@ -333,7 +385,7 @@ if (cmdTrigger && cmdDialog) {
         el.setAttribute('aria-selected', String(active));
         if (active) el.scrollIntoView({block: 'nearest'});
       });
-    } else if (event.key === 'Enter') {
+    } else if (event.key === 'Enter' && document.activeElement === cmdInput) {
       event.preventDefault();
       executeCommand(selectedCmdIndex);
     }
@@ -355,34 +407,80 @@ if (cmdTrigger && cmdDialog) {
   });
 }
 
-/* ── Desktop Nav Scroll-Spy ── */
+/* ── Deterministic Desktop Nav Scroll-Spy ── */
 const navLinks = Array.from(document.querySelectorAll('.desktop-nav a'));
 const trackedSections = navLinks
-  .map((link) => ({link, section: document.getElementById(link.hash.slice(1))}))
-  .filter((item) => item.section);
+  .map((link) => {
+    const id = link.hash.slice(1);
+    const el = document.getElementById(id);
+    return el ? {link, id, section: id === 'about' ? (el.closest('.overview') || el) : el} : null;
+  })
+  .filter(Boolean);
 
-if ('IntersectionObserver' in window && trackedSections.length > 0) {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      const visibleEntry = entries
-        .filter((e) => e.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+if (trackedSections.length > 0) {
+  let ticking = false;
+  let activeId = null;
 
-      if (!visibleEntry) return;
+  const setActiveNav = (nextId) => {
+    if (nextId === activeId) return;
+    activeId = nextId;
+    navLinks.forEach((link) => {
+      if (link.hash.slice(1) === nextId) {
+        link.setAttribute('aria-current', 'location');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  };
 
-      navLinks.forEach((link) => {
-        const isCurrent = link.hash.slice(1) === visibleEntry.target.id;
-        if (isCurrent) {
-          link.setAttribute('aria-current', 'location');
-        } else {
-          link.removeAttribute('aria-current');
-        }
-      });
-    },
-    {rootMargin: '-25% 0px -60% 0px', threshold: [0.1, 0.3, 0.6]}
-  );
+  const updateScrollSpy = () => {
+    ticking = false;
+    const headerHeight = document.querySelector('.site-header')?.offsetHeight || 72;
+    const activationLine = headerHeight + 80;
+    const scrollBottom = window.scrollY + window.innerHeight;
+    const docHeight = document.documentElement.scrollHeight;
 
-  trackedSections.forEach(({section}) => observer.observe(section));
+    // Clear highlight while user is at the top hero region
+    const firstTop = trackedSections[0].section.getBoundingClientRect().top;
+    if (window.scrollY < 100 || firstTop > activationLine + 120) {
+      setActiveNav(null);
+      return;
+    }
+
+    // Highlight Contact when scrolled to the bottom of the page
+    if (scrollBottom >= docHeight - 24) {
+      setActiveNav(trackedSections[trackedSections.length - 1].id);
+      return;
+    }
+
+    // Pick the last section whose top has crossed the activation line
+    let current = trackedSections[0].id;
+    for (const item of trackedSections) {
+      if (item.section.getBoundingClientRect().top <= activationLine) {
+        current = item.id;
+      }
+    }
+    setActiveNav(current);
+  };
+
+  const requestSpyUpdate = () => {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(updateScrollSpy);
+    }
+  };
+
+  navLinks.forEach((link) => {
+    link.addEventListener('click', () => {
+      const targetId = link.hash.slice(1);
+      if (targetId) setActiveNav(targetId);
+    });
+  });
+
+  window.addEventListener('scroll', requestSpyUpdate, {passive: true});
+  window.addEventListener('resize', requestSpyUpdate, {passive: true});
+  window.addEventListener('hashchange', () => setTimeout(updateScrollSpy, 120));
+  updateScrollSpy();
 }
 
 /* ── Copy Email Action ── */
@@ -411,26 +509,68 @@ if (copyButton && navigator.clipboard?.writeText) {
   copyButton.hidden = true;
 }
 
-/* ── Contact Form ── */
+/* ── Contact Form with Inline Accessible Validation ── */
 const contactForm = document.querySelector('.contact-form');
 
 if (contactForm && typeof window.fetch === 'function') {
   const sendButton = contactForm.querySelector('button[type="submit"]');
   const status = contactForm.querySelector('.form-status');
+  const fields = [
+    {
+      name: 'name',
+      el: contactForm.elements.namedItem('name'),
+      err: document.getElementById('name-error'),
+      validate: (v) => (v.trim() ? '' : 'Please enter your name.'),
+    },
+    {
+      name: 'email',
+      el: contactForm.elements.namedItem('email'),
+      err: document.getElementById('email-error'),
+      validate: (v) => {
+        const t = v.trim();
+        if (!t) return 'Please enter your email address.';
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t) ? '' : 'Enter a valid email address.';
+      },
+    },
+    {
+      name: 'message',
+      el: contactForm.elements.namedItem('message'),
+      err: document.getElementById('message-error'),
+      validate: (v) => (v.trim() ? '' : 'Please enter a message.'),
+    },
+  ];
+
+  const applyFieldError = (field, message) => {
+    if (field.err) field.err.textContent = message;
+    if (field.el) {
+      if (message) field.el.setAttribute('aria-invalid', 'true');
+      else field.el.removeAttribute('aria-invalid');
+    }
+  };
+
+  fields.forEach((field) => {
+    field.el?.addEventListener('input', () => {
+      if (field.el.getAttribute('aria-invalid') === 'true') {
+        applyFieldError(field, field.validate(field.el.value));
+      }
+    });
+  });
 
   contactForm.addEventListener('submit', async (event) => {
     event.preventDefault();
-
     if (sendButton.disabled) return;
 
-    const emptyField = ['name', 'message']
-      .map((name) => contactForm.elements.namedItem(name))
-      .find((field) => !field.value.trim());
+    let firstInvalid = null;
+    fields.forEach((field) => {
+      const msg = field.validate(field.el?.value || '');
+      applyFieldError(field, msg);
+      if (msg && !firstInvalid) firstInvalid = field.el;
+    });
 
-    if (emptyField) {
+    if (firstInvalid) {
       status.dataset.state = 'error';
-      status.textContent = emptyField.name === 'name' ? 'Enter your name.' : 'Enter a message.';
-      emptyField.focus();
+      status.textContent = 'Please fix the highlighted fields above.';
+      firstInvalid.focus();
       return;
     }
 
@@ -455,6 +595,7 @@ if (contactForm && typeof window.fetch === 'function') {
       }
 
       contactForm.reset();
+      fields.forEach((field) => applyFieldError(field, ''));
       status.dataset.state = 'success';
       status.textContent = 'Message sent. I’ll be in touch.';
     } catch {
